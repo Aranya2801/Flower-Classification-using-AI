@@ -1748,5 +1748,530 @@
 "seed": 4,
 "ncm": 0.9886160492897034,
 "logreg": 0.99398273229599
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 1,
+"seed": 0,
+"ncm": 0.7306879162788391,
+"logreg": 0.7362172603607178
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 1,
+"seed": 1,
+"ncm": 0.7087331414222717,
+"logreg": 0.7235322594642639
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 1,
+"seed": 2,
+"ncm": 0.7105220556259155,
+"logreg": 0.7212554812431335
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 1,
+"seed": 3,
+"ncm": 0.6739307045936584,
+"logreg": 0.6908440589904785
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 1,
+"seed": 4,
+"ncm": 0.6950723528862,
+"logreg": 0.7111725211143494
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 2,
+"seed": 0,
+"ncm": 0.8329809904098511,
+"logreg": 0.8511953353881836
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 2,
+"seed": 1,
+"ncm": 0.8222475051879883,
+"logreg": 0.8513579368591309
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 2,
+"seed": 2,
+"ncm": 0.8272889852523804,
+"logreg": 0.8581883311271667
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 2,
+"seed": 3,
+"ncm": 0.8300536870956421,
+"logreg": 0.8572125434875488
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 2,
+"seed": 4,
+"ncm": 0.8198081254959106,
+"logreg": 0.8440396785736084
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 4,
+"seed": 0,
+"ncm": 0.8941290974617004,
+"logreg": 0.912343442440033
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 4,
+"seed": 1,
+"ncm": 0.8692470192909241,
+"logreg": 0.900634229183197
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 4,
+"seed": 2,
+"ncm": 0.8946170210838318,
+"logreg": 0.9146202802658081
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 4,
+"seed": 3,
+"ncm": 0.8837209343910217,
+"logreg": 0.9147828817367554
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 4,
+"seed": 4,
+"ncm": 0.87607741355896,
+"logreg": 0.8993332386016846
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 8,
+"seed": 0,
+"ncm": 0.9126687049865723,
+"logreg": 0.9382013082504272
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 8,
+"seed": 1,
+"ncm": 0.9103919267654419,
+"logreg": 0.9417791366577148
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9128313660621643,
+"logreg": 0.9453569650650024
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 8,
+"seed": 3,
+"ncm": 0.9089282751083374,
+"logreg": 0.9367376565933228
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 8,
+"seed": 4,
+"ncm": 0.9152708053588867,
+"logreg": 0.9508863091468811
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 16,
+"seed": 0,
+"ncm": 0.9277931451797485,
+"logreg": 0.9616197943687439
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9279557466506958,
+"logreg": 0.9611318707466125
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 16,
+"seed": 2,
+"ncm": 0.930232584476471,
+"logreg": 0.9616197943687439
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 16,
+"seed": 3,
+"ncm": 0.9284436702728271,
+"logreg": 0.9580419659614563
+},
+{
+"backbone": "clip_b32_laion2b",
+"shots": 16,
+"seed": 4,
+"ncm": 0.9264920949935913,
+"logreg": 0.9611318707466125
+},
+{
+"backbone": "dinov2_s14",
+"shots": 1,
+"seed": 0,
+"ncm": 0.9445438385009766,
+"logreg": 0.9276304841041565
+},
+{
+"backbone": "dinov2_s14",
+"shots": 1,
+"seed": 1,
+"ncm": 0.9240527153015137,
+"logreg": 0.9077898859977722
+},
+{
+"backbone": "dinov2_s14",
+"shots": 1,
+"seed": 2,
+"ncm": 0.9497479200363159,
+"logreg": 0.9406407475471497
+},
+{
+"backbone": "dinov2_s14",
+"shots": 1,
+"seed": 3,
+"ncm": 0.9370629191398621,
+"logreg": 0.9238900542259216
+},
+{
+"backbone": "dinov2_s14",
+"shots": 1,
+"seed": 4,
+"ncm": 0.9372255802154541,
+"logreg": 0.9299073219299316
+},
+{
+"backbone": "dinov2_s14",
+"shots": 2,
+"seed": 0,
+"ncm": 0.972515881061554,
+"logreg": 0.968612790107727
+},
+{
+"backbone": "dinov2_s14",
+"shots": 2,
+"seed": 1,
+"ncm": 0.9798341393470764,
+"logreg": 0.9778825640678406
+},
+{
+"backbone": "dinov2_s14",
+"shots": 2,
+"seed": 2,
+"ncm": 0.9780452251434326,
+"logreg": 0.9769068360328674
+},
+{
+"backbone": "dinov2_s14",
+"shots": 2,
+"seed": 3,
+"ncm": 0.9817856550216675,
+"logreg": 0.9764189124107361
+},
+{
+"backbone": "dinov2_s14",
+"shots": 2,
+"seed": 4,
+"ncm": 0.9757684469223022,
+"logreg": 0.9726784825325012
+},
+{
+"backbone": "dinov2_s14",
+"shots": 4,
+"seed": 0,
+"ncm": 0.985200822353363,
+"logreg": 0.985200822353363
+},
+{
+"backbone": "dinov2_s14",
+"shots": 4,
+"seed": 1,
+"ncm": 0.9899170398712158,
+"logreg": 0.9902423024177551
+},
+{
+"backbone": "dinov2_s14",
+"shots": 4,
+"seed": 2,
+"ncm": 0.9917059540748596,
+"logreg": 0.9902423024177551
+},
+{
+"backbone": "dinov2_s14",
+"shots": 4,
+"seed": 3,
+"ncm": 0.9873149991035461,
+"logreg": 0.9891039133071899
+},
+{
+"backbone": "dinov2_s14",
+"shots": 4,
+"seed": 4,
+"ncm": 0.9865018725395203,
+"logreg": 0.9879655241966248
+},
+{
+"backbone": "dinov2_s14",
+"shots": 8,
+"seed": 0,
+"ncm": 0.9878029227256775,
+"logreg": 0.989266574382782
+},
+{
+"backbone": "dinov2_s14",
+"shots": 8,
+"seed": 1,
+"ncm": 0.991218090057373,
+"logreg": 0.9944706559181213
+},
+{
+"backbone": "dinov2_s14",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9926817417144775,
+"logreg": 0.9936575293540955
+},
+{
+"backbone": "dinov2_s14",
+"shots": 8,
+"seed": 3,
+"ncm": 0.9923564791679382,
+"logreg": 0.9951211810112
+},
+{
+"backbone": "dinov2_s14",
+"shots": 8,
+"seed": 4,
+"ncm": 0.99398273229599,
+"logreg": 0.9949585199356079
+},
+{
+"backbone": "dinov2_s14",
+"shots": 16,
+"seed": 0,
+"ncm": 0.9949585199356079,
+"logreg": 0.9960969090461731
+},
+{
+"backbone": "dinov2_s14",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9946332573890686,
+"logreg": 0.9959343075752258
+},
+{
+"backbone": "dinov2_s14",
+"shots": 16,
+"seed": 2,
+"ncm": 0.9947959184646606,
+"logreg": 0.9954464435577393
+},
+{
+"backbone": "dinov2_s14",
+"shots": 16,
+"seed": 3,
+"ncm": 0.9934948682785034,
+"logreg": 0.9951211810112
+},
+{
+"backbone": "dinov2_s14",
+"shots": 16,
+"seed": 4,
+"ncm": 0.9944706559181213,
+"logreg": 0.9957716464996338
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 1,
+"seed": 0,
+"ncm": 0.7625629901885986,
+"logreg": 0.7610993385314941
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 1,
+"seed": 1,
+"ncm": 0.7487396597862244,
+"logreg": 0.7583346962928772
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 1,
+"seed": 2,
+"ncm": 0.7467880845069885,
+"logreg": 0.7589852213859558
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 1,
+"seed": 3,
+"ncm": 0.7459749579429626,
+"logreg": 0.7555699944496155
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 1,
+"seed": 4,
+"ncm": 0.7523174285888672,
+"logreg": 0.7554073929786682
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 2,
+"seed": 0,
+"ncm": 0.8537973761558533,
+"logreg": 0.8679460287094116
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 2,
+"seed": 1,
+"ncm": 0.8598145842552185,
+"logreg": 0.8764026761054993
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 2,
+"seed": 2,
+"ncm": 0.864368200302124,
+"logreg": 0.8824198842048645
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 2,
+"seed": 3,
+"ncm": 0.8684338927268982,
+"logreg": 0.8822572827339172
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 2,
+"seed": 4,
+"ncm": 0.864205539226532,
+"logreg": 0.8817694187164307
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 4,
+"seed": 0,
+"ncm": 0.9100666642189026,
+"logreg": 0.9242153167724609
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 4,
+"seed": 1,
+"ncm": 0.8965685367584229,
+"logreg": 0.9208001494407654
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 4,
+"seed": 2,
+"ncm": 0.9186859726905823,
+"logreg": 0.9347861409187317
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 4,
+"seed": 3,
+"ncm": 0.9055131077766418,
+"logreg": 0.9238900542259216
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 4,
+"seed": 4,
+"ncm": 0.9097414016723633,
+"logreg": 0.9286062717437744
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 8,
+"seed": 0,
+"ncm": 0.927305281162262,
+"logreg": 0.9456822276115417
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 8,
+"seed": 1,
+"ncm": 0.9274678826332092,
+"logreg": 0.9538136124610901
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9312083125114441,
+"logreg": 0.9570661783218384
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 8,
+"seed": 3,
+"ncm": 0.9277931451797485,
+"logreg": 0.9525126218795776
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 8,
+"seed": 4,
+"ncm": 0.9375508427619934,
+"logreg": 0.9637339115142822
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 16,
+"seed": 0,
+"ncm": 0.9421043992042542,
+"logreg": 0.9751179218292236
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9425922632217407,
+"logreg": 0.9741421341896057
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 16,
+"seed": 2,
+"ncm": 0.9443811774253845,
+"logreg": 0.9741421341896057
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 16,
+"seed": 3,
+"ncm": 0.9404781460762024,
+"logreg": 0.9700764417648315
+},
+{
+"backbone": "clip_b16_laion400m",
+"shots": 16,
+"seed": 4,
+"ncm": 0.9437307119369507,
+"logreg": 0.9762563109397888
 }
 ]

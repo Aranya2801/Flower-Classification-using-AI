@@ -1,0 +1,182 @@
+{
+ "n_errors": 26,
+ "worst_pairs": [
+  {
+   "true": "camellia",
+   "pred": "mallow",
+   "count": 9,
+   "true_id": 95,
+   "pred_id": 96
+  },
+  {
+   "true": "garden phlox",
+   "pred": "sweet william",
+   "count": 2,
+   "true_id": 31,
+   "pred_id": 29
+  },
+  {
+   "true": "hibiscus",
+   "pred": "tree mallow",
+   "count": 1,
+   "true_id": 82,
+   "pred_id": 85
+  },
+  {
+   "true": "barbeton daisy",
+   "pred": "osteospermum",
+   "count": 1,
+   "true_id": 40,
+   "pred_id": 65
+  },
+  {
+   "true": "sweet william",
+   "pred": "garden phlox",
+   "count": 1,
+   "true_id": 29,
+   "pred_id": 31
+  },
+  {
+   "true": "canna lily",
+   "pred": "sword lily",
+   "count": 1,
+   "true_id": 89,
+   "pred_id": 42
+  },
+  {
+   "true": "lenten rose",
+   "pred": "fritillary",
+   "count": 1,
+   "true_id": 39,
+   "pred_id": 22
+  },
+  {
+   "true": "buttercup",
+   "pred": "globe flower",
+   "count": 1,
+   "true_id": 47,
+   "pred_id": 15
+  },
+  {
+   "true": "wild geranium",
+   "pred": "colt's foot",
+   "count": 1,
+   "true_id": 4,
+   "pred_id": 11
+  },
+  {
+   "true": "common dandelion",
+   "pred": "wild geranium",
+   "count": 1,
+   "true_id": 49,
+   "pred_id": 4
+  },
+  {
+   "true": "pink quill",
+   "pred": "foxglove",
+   "count": 1,
+   "true_id": 92,
+   "pred_id": 93
+  },
+  {
+   "true": "foxglove",
+   "pred": "canterbury bells",
+   "count": 1,
+   "true_id": 93,
+   "pred_id": 2
+  },
+  {
+   "true": "bougainvillea",
+   "pred": "camellia",
+   "count": 1,
+   "true_id": 94,
+   "pred_id": 95
+  },
+  {
+   "true": "mallow",
+   "pred": "camellia",
+   "count": 1,
+   "true_id": 96,
+   "pred_id": 95
+  },
+  {
+   "true": "mexican petunia",
+   "pred": "petunia",
+   "count": 1,
+   "true_id": 97,
+   "pred_id": 50
+  }
+ ],
+ "worst_classes": [
+  {
+   "cls": 95,
+   "name": "camellia",
+   "n_test": 71,
+   "acc": 0.8732394366197183
+  },
+  {
+   "cls": 31,
+   "name": "garden phlox",
+   "n_test": 25,
+   "acc": 0.92
+  },
+  {
+   "cls": 92,
+   "name": "pink quill",
+   "n_test": 26,
+   "acc": 0.9615384615384616
+  },
+  {
+   "cls": 61,
+   "name": "japanese anemone",
+   "n_test": 35,
+   "acc": 0.9714285714285714
+  },
+  {
+   "cls": 100,
+   "name": "trumpet creeper",
+   "n_test": 38,
+   "acc": 0.9736842105263158
+  },
+  {
+   "cls": 4,
+   "name": "wild geranium",
+   "n_test": 45,
+   "acc": 0.9777777777777777
+  },
+  {
+   "cls": 96,
+   "name": "mallow",
+   "n_test": 46,
+   "acc": 0.9782608695652174
+  },
+  {
+   "cls": 39,
+   "name": "lenten rose",
+   "n_test": 47,
+   "acc": 0.9787234042553191
+  },
+  {
+   "cls": 47,
+   "name": "buttercup",
+   "n_test": 51,
+   "acc": 0.9803921568627451
+  },
+  {
+   "cls": 89,
+   "name": "canna lily",
+   "n_test": 62,
+   "acc": 0.9838709677419355
+  }
+ ],
+ "classes_at_100": 85,
+ "agreement": {
+  "both_right": 6095,
+  "only_first": 28,
+  "only_second": 12,
+  "both_wrong": 14,
+  "second": "swin_t_in22k_test_logits.npy"
+ },
+ "ensemble_top1": 0.9967474386079037,
+ "ensemble_errors": 20
+}
