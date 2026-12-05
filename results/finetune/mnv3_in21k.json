@@ -1,0 +1,21 @@
+{
+ "backbone": "mnv3_in21k",
+ "args": {
+  "backbone": "mnv3_in21k",
+  "epochs": 30,
+  "warmup": 5,
+  "lr": 0.001,
+  "backbone_lr_mult": 0.1,
+  "wd": 0.05,
+  "bs": 32,
+  "workers": 2,
+  "seed": 0,
+  "image_dir": "/home/claude/flower-classification-using-ai/data/jpg"
+ },
+ "top1": 0.9578793048858643,
+ "top5": 0.9917059540748596,
+ "mean_class_acc": 0.9621708754035535,
+ "nll": 0.43517056107521057,
+ "ece": 0.21836997187778334,
+ "train_minutes": 58.486656558513644
+}

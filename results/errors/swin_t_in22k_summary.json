@@ -1,0 +1,182 @@
+{
+ "n_errors": 42,
+ "worst_pairs": [
+  {
+   "true": "camellia",
+   "pred": "mallow",
+   "count": 8,
+   "true_id": 95,
+   "pred_id": 96
+  },
+  {
+   "true": "mallow",
+   "pred": "camellia",
+   "count": 5,
+   "true_id": 96,
+   "pred_id": 95
+  },
+  {
+   "true": "sword lily",
+   "pred": "daffodil",
+   "count": 3,
+   "true_id": 42,
+   "pred_id": 41
+  },
+  {
+   "true": "sword lily",
+   "pred": "bearded iris",
+   "count": 3,
+   "true_id": 42,
+   "pred_id": 67
+  },
+  {
+   "true": "sword lily",
+   "pred": "hippeastrum",
+   "count": 3,
+   "true_id": 42,
+   "pred_id": 90
+  },
+  {
+   "true": "sword lily",
+   "pred": "desert-rose",
+   "count": 2,
+   "true_id": 42,
+   "pred_id": 84
+  },
+  {
+   "true": "sword lily",
+   "pred": "canna lily",
+   "count": 2,
+   "true_id": 42,
+   "pred_id": 89
+  },
+  {
+   "true": "cyclamen",
+   "pred": "magnolia",
+   "count": 1,
+   "true_id": 87,
+   "pred_id": 86
+  },
+  {
+   "true": "hibiscus",
+   "pred": "tree mallow",
+   "count": 1,
+   "true_id": 82,
+   "pred_id": 85
+  },
+  {
+   "true": "barbeton daisy",
+   "pred": "osteospermum",
+   "count": 1,
+   "true_id": 40,
+   "pred_id": 65
+  },
+  {
+   "true": "sword lily",
+   "pred": "thorn apple",
+   "count": 1,
+   "true_id": 42,
+   "pred_id": 74
+  },
+  {
+   "true": "sword lily",
+   "pred": "trumpet creeper",
+   "count": 1,
+   "true_id": 42,
+   "pred_id": 100
+  },
+  {
+   "true": "sword lily",
+   "pred": "watercress",
+   "count": 1,
+   "true_id": 42,
+   "pred_id": 88
+  },
+  {
+   "true": "sword lily",
+   "pred": "clematis",
+   "count": 1,
+   "true_id": 42,
+   "pred_id": 81
+  },
+  {
+   "true": "sweet william",
+   "pred": "garden phlox",
+   "count": 1,
+   "true_id": 29,
+   "pred_id": 31
+  }
+ ],
+ "worst_classes": [
+  {
+   "cls": 42,
+   "name": "sword lily",
+   "n_test": 110,
+   "acc": 0.8454545454545455
+  },
+  {
+   "cls": 96,
+   "name": "mallow",
+   "n_test": 46,
+   "acc": 0.8695652173913043
+  },
+  {
+   "cls": 95,
+   "name": "camellia",
+   "n_test": 71,
+   "acc": 0.8873239436619719
+  },
+  {
+   "cls": 15,
+   "name": "globe flower",
+   "n_test": 21,
+   "acc": 0.9523809523809523
+  },
+  {
+   "cls": 92,
+   "name": "pink quill",
+   "n_test": 26,
+   "acc": 0.9615384615384616
+  },
+  {
+   "cls": 61,
+   "name": "japanese anemone",
+   "n_test": 35,
+   "acc": 0.9714285714285714
+  },
+  {
+   "cls": 100,
+   "name": "trumpet creeper",
+   "n_test": 38,
+   "acc": 0.9736842105263158
+  },
+  {
+   "cls": 97,
+   "name": "mexican petunia",
+   "n_test": 62,
+   "acc": 0.9838709677419355
+  },
+  {
+   "cls": 29,
+   "name": "sweet william",
+   "n_test": 65,
+   "acc": 0.9846153846153847
+  },
+  {
+   "cls": 52,
+   "name": "primula",
+   "n_test": 73,
+   "acc": 0.9863013698630136
+  }
+ ],
+ "classes_at_100": 88,
+ "agreement": {
+  "both_right": 6081,
+  "only_first": 26,
+  "only_second": 27,
+  "both_wrong": 15,
+  "second": "vit_b16_in21k_test_logits.npy"
+ },
+ "ensemble_top1": 0.9959342982598797,
+ "ensemble_errors": 25
+}

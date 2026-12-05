@@ -1,0 +1,1752 @@
+[
+{
+"backbone": "convnext_nano",
+"shots": 1,
+"seed": 0,
+"ncm": 0.33289965987205505,
+"logreg": 0.3511140048503876
+},
+{
+"backbone": "convnext_nano",
+"shots": 1,
+"seed": 1,
+"ncm": 0.3746950626373291,
+"logreg": 0.38884371519088745
+},
+{
+"backbone": "convnext_nano",
+"shots": 1,
+"seed": 2,
+"ncm": 0.3610343039035797,
+"logreg": 0.3699788451194763
+},
+{
+"backbone": "convnext_nano",
+"shots": 1,
+"seed": 3,
+"ncm": 0.3512766361236572,
+"logreg": 0.36266058683395386
+},
+{
+"backbone": "convnext_nano",
+"shots": 1,
+"seed": 4,
+"ncm": 0.36201009154319763,
+"logreg": 0.37095463275909424
+},
+{
+"backbone": "convnext_nano",
+"shots": 2,
+"seed": 0,
+"ncm": 0.4607253074645996,
+"logreg": 0.5093511343002319
+},
+{
+"backbone": "convnext_nano",
+"shots": 2,
+"seed": 1,
+"ncm": 0.4756871163845062,
+"logreg": 0.5433403849601746
+},
+{
+"backbone": "convnext_nano",
+"shots": 2,
+"seed": 2,
+"ncm": 0.48560741543769836,
+"logreg": 0.541714072227478
+},
+{
+"backbone": "convnext_nano",
+"shots": 2,
+"seed": 3,
+"ncm": 0.46950724720954895,
+"logreg": 0.5326068997383118
+},
+{
+"backbone": "convnext_nano",
+"shots": 2,
+"seed": 4,
+"ncm": 0.474386066198349,
+"logreg": 0.5244755148887634
+},
+{
+"backbone": "convnext_nano",
+"shots": 4,
+"seed": 0,
+"ncm": 0.5781427621841431,
+"logreg": 0.672467052936554
+},
+{
+"backbone": "convnext_nano",
+"shots": 4,
+"seed": 1,
+"ncm": 0.5750528573989868,
+"logreg": 0.6653114557266235
+},
+{
+"backbone": "convnext_nano",
+"shots": 4,
+"seed": 2,
+"ncm": 0.5731013417243958,
+"logreg": 0.6848267912864685
+},
+{
+"backbone": "convnext_nano",
+"shots": 4,
+"seed": 3,
+"ncm": 0.5831842422485352,
+"logreg": 0.6792974472045898
+},
+{
+"backbone": "convnext_nano",
+"shots": 4,
+"seed": 4,
+"ncm": 0.5952187180519104,
+"logreg": 0.692145049571991
+},
+{
+"backbone": "convnext_nano",
+"shots": 8,
+"seed": 0,
+"ncm": 0.6563668847084045,
+"logreg": 0.7786632180213928
+},
+{
+"backbone": "convnext_nano",
+"shots": 8,
+"seed": 1,
+"ncm": 0.6506748795509338,
+"logreg": 0.7819157838821411
+},
+{
+"backbone": "convnext_nano",
+"shots": 8,
+"seed": 2,
+"ncm": 0.658806324005127,
+"logreg": 0.7729712128639221
+},
+{
+"backbone": "convnext_nano",
+"shots": 8,
+"seed": 3,
+"ncm": 0.6565295457839966,
+"logreg": 0.7853309512138367
+},
+{
+"backbone": "convnext_nano",
+"shots": 8,
+"seed": 4,
+"ncm": 0.6669377088546753,
+"logreg": 0.7967149019241333
+},
+{
+"backbone": "convnext_nano",
+"shots": 16,
+"seed": 0,
+"ncm": 0.709058403968811,
+"logreg": 0.855423629283905
+},
+{
+"backbone": "convnext_nano",
+"shots": 16,
+"seed": 1,
+"ncm": 0.7074320912361145,
+"logreg": 0.8577004671096802
+},
+{
+"backbone": "convnext_nano",
+"shots": 16,
+"seed": 2,
+"ncm": 0.7058058381080627,
+"logreg": 0.8537973761558533
+},
+{
+"backbone": "convnext_nano",
+"shots": 16,
+"seed": 3,
+"ncm": 0.7051553130149841,
+"logreg": 0.8442022800445557
+},
+{
+"backbone": "convnext_nano",
+"shots": 16,
+"seed": 4,
+"ncm": 0.704016923904419,
+"logreg": 0.8573752045631409
+},
+{
+"backbone": "effnet_b0",
+"shots": 1,
+"seed": 0,
+"ncm": 0.4893478751182556,
+"logreg": 0.432102769613266
+},
+{
+"backbone": "effnet_b0",
+"shots": 1,
+"seed": 1,
+"ncm": 0.503496527671814,
+"logreg": 0.46527889370918274
+},
+{
+"backbone": "effnet_b0",
+"shots": 1,
+"seed": 2,
+"ncm": 0.4854447841644287,
+"logreg": 0.44413724541664124
+},
+{
+"backbone": "effnet_b0",
+"shots": 1,
+"seed": 3,
+"ncm": 0.5047975182533264,
+"logreg": 0.4574727714061737
+},
+{
+"backbone": "effnet_b0",
+"shots": 1,
+"seed": 4,
+"ncm": 0.4729224145412445,
+"logreg": 0.4407220780849457
+},
+{
+"backbone": "effnet_b0",
+"shots": 2,
+"seed": 0,
+"ncm": 0.6233533620834351,
+"logreg": 0.6043258905410767
+},
+{
+"backbone": "effnet_b0",
+"shots": 2,
+"seed": 1,
+"ncm": 0.6275817155838013,
+"logreg": 0.6209139823913574
+},
+{
+"backbone": "effnet_b0",
+"shots": 2,
+"seed": 2,
+"ncm": 0.6235160231590271,
+"logreg": 0.6266059279441833
+},
+{
+"backbone": "effnet_b0",
+"shots": 2,
+"seed": 3,
+"ncm": 0.6308342814445496,
+"logreg": 0.6082289814949036
+},
+{
+"backbone": "effnet_b0",
+"shots": 2,
+"seed": 4,
+"ncm": 0.6041632890701294,
+"logreg": 0.6002601981163025
+},
+{
+"backbone": "effnet_b0",
+"shots": 4,
+"seed": 0,
+"ncm": 0.7326394319534302,
+"logreg": 0.76305091381073
+},
+{
+"backbone": "effnet_b0",
+"shots": 4,
+"seed": 1,
+"ncm": 0.7183281779289246,
+"logreg": 0.7614246010780334
+},
+{
+"backbone": "effnet_b0",
+"shots": 4,
+"seed": 2,
+"ncm": 0.7350788712501526,
+"logreg": 0.765002429485321
+},
+{
+"backbone": "effnet_b0",
+"shots": 4,
+"seed": 3,
+"ncm": 0.734428346157074,
+"logreg": 0.7625629901885986
+},
+{
+"backbone": "effnet_b0",
+"shots": 4,
+"seed": 4,
+"ncm": 0.7290616631507874,
+"logreg": 0.7446739077568054
+},
+{
+"backbone": "effnet_b0",
+"shots": 8,
+"seed": 0,
+"ncm": 0.7864693403244019,
+"logreg": 0.8448528051376343
+},
+{
+"backbone": "effnet_b0",
+"shots": 8,
+"seed": 1,
+"ncm": 0.7887461185455322,
+"logreg": 0.8523337244987488
+},
+{
+"backbone": "effnet_b0",
+"shots": 8,
+"seed": 2,
+"ncm": 0.7866320013999939,
+"logreg": 0.8329809904098511
+},
+{
+"backbone": "effnet_b0",
+"shots": 8,
+"seed": 3,
+"ncm": 0.7889087796211243,
+"logreg": 0.8393234610557556
+},
+{
+"backbone": "effnet_b0",
+"shots": 8,
+"seed": 4,
+"ncm": 0.7815905213356018,
+"logreg": 0.8437144160270691
+},
+{
+"backbone": "effnet_b0",
+"shots": 16,
+"seed": 0,
+"ncm": 0.81899493932724,
+"logreg": 0.8973816633224487
+},
+{
+"backbone": "effnet_b0",
+"shots": 16,
+"seed": 1,
+"ncm": 0.8237111568450928,
+"logreg": 0.906488835811615
+},
+{
+"backbone": "effnet_b0",
+"shots": 16,
+"seed": 2,
+"ncm": 0.8214343786239624,
+"logreg": 0.8832330703735352
+},
+{
+"backbone": "effnet_b0",
+"shots": 16,
+"seed": 3,
+"ncm": 0.8150919079780579,
+"logreg": 0.8825825452804565
+},
+{
+"backbone": "effnet_b0",
+"shots": 16,
+"seed": 4,
+"ncm": 0.8142787218093872,
+"logreg": 0.8949422836303711
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.5332574248313904,
+"logreg": 0.47991544008255005
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.5626931190490723,
+"logreg": 0.5195966958999634
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.5485444664955139,
+"logreg": 0.5043096542358398
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.545779824256897,
+"logreg": 0.49146202206611633
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.547731339931488,
+"logreg": 0.5298422574996948
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.6766954064369202,
+"logreg": 0.655879020690918
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.6732801795005798,
+"logreg": 0.6851520538330078
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.6848267912864685,
+"logreg": 0.6932834386825562
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.6866157054901123,
+"logreg": 0.6805984973907471
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.6820621490478516,
+"logreg": 0.6851520538330078
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.7812652587890625,
+"logreg": 0.8037078976631165
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.7532932162284851,
+"logreg": 0.7937875986099243
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.7786632180213928,
+"logreg": 0.8157423734664917
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.7788258194923401,
+"logreg": 0.8142787218093872
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.7760611772537231,
+"logreg": 0.8009432554244995
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.8241990804672241,
+"logreg": 0.8659944534301758
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.8173686861991882,
+"logreg": 0.8716864585876465
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.8214343786239624,
+"logreg": 0.8674581050872803
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.8233858942985535,
+"logreg": 0.8668076395988464
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.8316799402236938,
+"logreg": 0.8855098485946655
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.856399416923523,
+"logreg": 0.9170596599578857
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.8588388562202454,
+"logreg": 0.9222638010978699
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.855423629283905,
+"logreg": 0.9181981086730957
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.8570499420166016,
+"logreg": 0.9139697551727295
+},
+{
+"backbone": "mnv3_in1k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.8542852401733398,
+"logreg": 0.9224264025688171
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.8098877668380737,
+"logreg": 0.7900471687316895
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.7809399962425232,
+"logreg": 0.7698813080787659
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.7916734218597412,
+"logreg": 0.7786632180213928
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.7919986844062805,
+"logreg": 0.770857036113739
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.7947633862495422,
+"logreg": 0.7749227285385132
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.8736379742622375,
+"logreg": 0.8785168528556824
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.8907139301300049,
+"logreg": 0.8913644552230835
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.8910391926765442,
+"logreg": 0.8970564603805542
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.8855098485946655,
+"logreg": 0.8829078078269958
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.88697350025177,
+"logreg": 0.8835582733154297
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.9247031807899475,
+"logreg": 0.9286062717437744
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.9165717959403992,
+"logreg": 0.9318588376045227
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.9341356158256531,
+"logreg": 0.9440559148788452
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.9191738367080688,
+"logreg": 0.9360871911048889
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.9172223210334778,
+"logreg": 0.9297446608543396
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.9316962361335754,
+"logreg": 0.9528378844261169
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.9385265707969666,
+"logreg": 0.9588550925254822
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9463327527046204,
+"logreg": 0.9603187441825867
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.9355992674827576,
+"logreg": 0.9559277892112732
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.9466580152511597,
+"logreg": 0.9671491384506226
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.9530004858970642,
+"logreg": 0.9759310483932495
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9534883499145508,
+"logreg": 0.9782078266143799
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.9570661783218384,
+"logreg": 0.9785330891609192
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.949910581111908,
+"logreg": 0.974467396736145
+},
+{
+"backbone": "mnv3_in21k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.9554399251937866,
+"logreg": 0.9804846048355103
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.5539112091064453,
+"logreg": 0.5126037001609802
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.5926166772842407,
+"logreg": 0.5622052550315857
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.5688729882240295,
+"logreg": 0.5340705513954163
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.571312427520752,
+"logreg": 0.5291917324066162
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.585135817527771,
+"logreg": 0.5631809830665588
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.7098715305328369,
+"logreg": 0.6947470903396606
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.7262969613075256,
+"logreg": 0.7248333096504211
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.7171897888183594,
+"logreg": 0.7298747897148132
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.7114977836608887,
+"logreg": 0.7033663988113403
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.7254838347434998,
+"logreg": 0.7292242646217346
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.8080988526344299,
+"logreg": 0.8255000710487366
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.7929744720458984,
+"logreg": 0.8217596411705017
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.8136282563209534,
+"logreg": 0.8459911942481995
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.8017563819885254,
+"logreg": 0.8237111568450928
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.8054968118667603,
+"logreg": 0.8315173387527466
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.8531468510627747,
+"logreg": 0.8887624144554138
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.847454845905304,
+"logreg": 0.8931533694267273
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.852496325969696,
+"logreg": 0.8918523192405701
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.8471296429634094,
+"logreg": 0.8912017941474915
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.8489184975624084,
+"logreg": 0.9033989310264587
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.8819320201873779,
+"logreg": 0.9378761053085327
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.8837209343910217,
+"logreg": 0.9427549242973328
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.8786794543266296,
+"logreg": 0.9383639693260193
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.8801431059837341,
+"logreg": 0.9282810091972351
+},
+{
+"backbone": "mnv3_in21k_ft1k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.87607741355896,
+"logreg": 0.9385265707969666
+},
+{
+"backbone": "resnet50_a1",
+"shots": 1,
+"seed": 0,
+"ncm": 0.38884371519088745,
+"logreg": 0.3273703157901764
+},
+{
+"backbone": "resnet50_a1",
+"shots": 1,
+"seed": 1,
+"ncm": 0.42071881890296936,
+"logreg": 0.3527402877807617
+},
+{
+"backbone": "resnet50_a1",
+"shots": 1,
+"seed": 2,
+"ncm": 0.4068954288959503,
+"logreg": 0.35404130816459656
+},
+{
+"backbone": "resnet50_a1",
+"shots": 1,
+"seed": 3,
+"ncm": 0.4109611213207245,
+"logreg": 0.35761913657188416
+},
+{
+"backbone": "resnet50_a1",
+"shots": 1,
+"seed": 4,
+"ncm": 0.42836233973503113,
+"logreg": 0.34981298446655273
+},
+{
+"backbone": "resnet50_a1",
+"shots": 2,
+"seed": 0,
+"ncm": 0.5239876508712769,
+"logreg": 0.48463165760040283
+},
+{
+"backbone": "resnet50_a1",
+"shots": 2,
+"seed": 1,
+"ncm": 0.5478939414024353,
+"logreg": 0.5244755148887634
+},
+{
+"backbone": "resnet50_a1",
+"shots": 2,
+"seed": 2,
+"ncm": 0.5413888692855835,
+"logreg": 0.5181330442428589
+},
+{
+"backbone": "resnet50_a1",
+"shots": 2,
+"seed": 3,
+"ncm": 0.5272402167320251,
+"logreg": 0.5212229490280151
+},
+{
+"backbone": "resnet50_a1",
+"shots": 2,
+"seed": 4,
+"ncm": 0.5560253858566284,
+"logreg": 0.5051227807998657
+},
+{
+"backbone": "resnet50_a1",
+"shots": 4,
+"seed": 0,
+"ncm": 0.6388030648231506,
+"logreg": 0.6749064922332764
+},
+{
+"backbone": "resnet50_a1",
+"shots": 4,
+"seed": 1,
+"ncm": 0.6488860249519348,
+"logreg": 0.6740933656692505
+},
+{
+"backbone": "resnet50_a1",
+"shots": 4,
+"seed": 2,
+"ncm": 0.6428687572479248,
+"logreg": 0.6895430088043213
+},
+{
+"backbone": "resnet50_a1",
+"shots": 4,
+"seed": 3,
+"ncm": 0.6544153690338135,
+"logreg": 0.6848267912864685
+},
+{
+"backbone": "resnet50_a1",
+"shots": 4,
+"seed": 4,
+"ncm": 0.6524637937545776,
+"logreg": 0.686453104019165
+},
+{
+"backbone": "resnet50_a1",
+"shots": 8,
+"seed": 0,
+"ncm": 0.6958855390548706,
+"logreg": 0.7820783853530884
+},
+{
+"backbone": "resnet50_a1",
+"shots": 8,
+"seed": 1,
+"ncm": 0.7053179144859314,
+"logreg": 0.7819157838821411
+},
+{
+"backbone": "resnet50_a1",
+"shots": 8,
+"seed": 2,
+"ncm": 0.7025532722473145,
+"logreg": 0.7734590768814087
+},
+{
+"backbone": "resnet50_a1",
+"shots": 8,
+"seed": 3,
+"ncm": 0.7033663988113403,
+"logreg": 0.7812652587890625
+},
+{
+"backbone": "resnet50_a1",
+"shots": 8,
+"seed": 4,
+"ncm": 0.7028785347938538,
+"logreg": 0.7939502596855164
+},
+{
+"backbone": "resnet50_a1",
+"shots": 16,
+"seed": 0,
+"ncm": 0.7365425229072571,
+"logreg": 0.8622540235519409
+},
+{
+"backbone": "resnet50_a1",
+"shots": 16,
+"seed": 1,
+"ncm": 0.7492275238037109,
+"logreg": 0.8603025078773499
+},
+{
+"backbone": "resnet50_a1",
+"shots": 16,
+"seed": 2,
+"ncm": 0.7490648627281189,
+"logreg": 0.8596519827842712
+},
+{
+"backbone": "resnet50_a1",
+"shots": 16,
+"seed": 3,
+"ncm": 0.7428849935531616,
+"logreg": 0.8581883311271667
+},
+{
+"backbone": "resnet50_a1",
+"shots": 16,
+"seed": 4,
+"ncm": 0.7466254830360413,
+"logreg": 0.8629045486450195
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 1,
+"seed": 0,
+"ncm": 0.45015448331832886,
+"logreg": 0.41567733883857727
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 1,
+"seed": 1,
+"ncm": 0.4755244851112366,
+"logreg": 0.4478777050971985
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 1,
+"seed": 2,
+"ncm": 0.4371442496776581,
+"logreg": 0.4140510559082031
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 1,
+"seed": 3,
+"ncm": 0.45308181643486023,
+"logreg": 0.4316149055957794
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 1,
+"seed": 4,
+"ncm": 0.4420230984687805,
+"logreg": 0.41616523265838623
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 2,
+"seed": 0,
+"ncm": 0.5677345991134644,
+"logreg": 0.565457820892334
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 2,
+"seed": 1,
+"ncm": 0.5753781199455261,
+"logreg": 0.5833469033241272
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 2,
+"seed": 2,
+"ncm": 0.5716376900672913,
+"logreg": 0.5856236815452576
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 2,
+"seed": 3,
+"ncm": 0.5662709474563599,
+"logreg": 0.5896893739700317
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 2,
+"seed": 4,
+"ncm": 0.5706619024276733,
+"logreg": 0.5774922966957092
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 4,
+"seed": 0,
+"ncm": 0.6643356680870056,
+"logreg": 0.7105220556259155
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 4,
+"seed": 1,
+"ncm": 0.6485607624053955,
+"logreg": 0.7025532722473145
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 4,
+"seed": 2,
+"ncm": 0.6753943562507629,
+"logreg": 0.7292242646217346
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 4,
+"seed": 3,
+"ncm": 0.6597820520401001,
+"logreg": 0.7173523902893066
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 4,
+"seed": 4,
+"ncm": 0.6757196187973022,
+"logreg": 0.7225565314292908
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 8,
+"seed": 0,
+"ncm": 0.7131240963935852,
+"logreg": 0.8103756904602051
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 8,
+"seed": 1,
+"ncm": 0.7210928797721863,
+"logreg": 0.8178565502166748
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 8,
+"seed": 2,
+"ncm": 0.7217433452606201,
+"logreg": 0.8041958212852478
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 8,
+"seed": 3,
+"ncm": 0.7253211736679077,
+"logreg": 0.808261513710022
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 8,
+"seed": 4,
+"ncm": 0.728573739528656,
+"logreg": 0.8085867762565613
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 16,
+"seed": 0,
+"ncm": 0.7615872621536255,
+"logreg": 0.87607741355896
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 16,
+"seed": 1,
+"ncm": 0.7578468322753906,
+"logreg": 0.867132842540741
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 16,
+"seed": 2,
+"ncm": 0.7614246010780334,
+"logreg": 0.8617661595344543
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 16,
+"seed": 3,
+"ncm": 0.7607741355895996,
+"logreg": 0.8707106709480286
+},
+{
+"backbone": "resnet50_gluon",
+"shots": 16,
+"seed": 4,
+"ncm": 0.7640266418457031,
+"logreg": 0.8757521510124207
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.4369816184043884,
+"logreg": 0.4252724051475525
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.47454869747161865,
+"logreg": 0.4657667875289917
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.4597495496273041,
+"logreg": 0.4550333321094513
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.4812164604663849,
+"logreg": 0.47097089886665344
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.45373231172561646,
+"logreg": 0.4625142216682434
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.5783054232597351,
+"logreg": 0.6061148047447205
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.6116441488265991,
+"logreg": 0.6474223732948303
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.590014636516571,
+"logreg": 0.6353878974914551
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.5830216407775879,
+"logreg": 0.6209139823913574
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.5815579891204834,
+"logreg": 0.6090421080589294
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.6996259689331055,
+"logreg": 0.7724833488464355
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.7048300504684448,
+"logreg": 0.7591478228569031
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.6983249187469482,
+"logreg": 0.7700439095497131
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.6942592263221741,
+"logreg": 0.7635387778282166
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.7062937021255493,
+"logreg": 0.765978217124939
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.7612619996070862,
+"logreg": 0.8464791178703308
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.7635387778282166,
+"logreg": 0.8453407287597656
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.7560579180717468,
+"logreg": 0.8407871127128601
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.7547568678855896,
+"logreg": 0.8419255018234253
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.7591478228569031,
+"logreg": 0.8533094525337219
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.7985038161277771,
+"logreg": 0.9003089666366577
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.8001301288604736,
+"logreg": 0.9025858044624329
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.7952512502670288,
+"logreg": 0.9009594917297363
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.7957391738891602,
+"logreg": 0.8965685367584229
+},
+{
+"backbone": "swin_t_in1k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.7986664772033691,
+"logreg": 0.9025858044624329
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.9414538741111755,
+"logreg": 0.9378761053085327
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.9419417977333069,
+"logreg": 0.9352740049362183
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.9403154850006104,
+"logreg": 0.94291752576828
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.9294193983078003,
+"logreg": 0.9313709735870361
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.9274678826332092,
+"logreg": 0.9181981086730957
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.9681249260902405,
+"logreg": 0.9700764417648315
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.9731663465499878,
+"logreg": 0.9730037450790405
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.9611318707466125,
+"logreg": 0.9679622650146484
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.966661274433136,
+"logreg": 0.9710522294044495
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.971377432346344,
+"logreg": 0.9777199625968933
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.9843876957893372,
+"logreg": 0.9895917773246765
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.9843876957893372,
+"logreg": 0.9882907867431641
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.9837371706962585,
+"logreg": 0.9886160492897034
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.9769068360328674,
+"logreg": 0.9824361801147461
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.9780452251434326,
+"logreg": 0.9853634834289551
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.9869897365570068,
+"logreg": 0.989266574382782
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.9879655241966248,
+"logreg": 0.9908928275108337
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9860140085220337,
+"logreg": 0.9918686151504517
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.988128125667572,
+"logreg": 0.9925190806388855
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.9884533882141113,
+"logreg": 0.9915433526039124
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.991218090057373,
+"logreg": 0.9925190806388855
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9917059540748596,
+"logreg": 0.9928443431854248
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.9907302260398865,
+"logreg": 0.9926817417144775
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.9907302260398865,
+"logreg": 0.9928443431854248
+},
+{
+"backbone": "swin_t_in22k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.991055428981781,
+"logreg": 0.9936575293540955
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 1,
+"seed": 0,
+"ncm": 0.9411286115646362,
+"logreg": 0.9396649599075317
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 1,
+"seed": 1,
+"ncm": 0.9551146626472473,
+"logreg": 0.957716703414917
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 1,
+"seed": 2,
+"ncm": 0.9526752233505249,
+"logreg": 0.9510489702224731
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 1,
+"seed": 3,
+"ncm": 0.9408034086227417,
+"logreg": 0.9430801868438721
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 1,
+"seed": 4,
+"ncm": 0.9443811774253845,
+"logreg": 0.9443811774253845
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 2,
+"seed": 0,
+"ncm": 0.9760936498641968,
+"logreg": 0.9804846048355103
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 2,
+"seed": 1,
+"ncm": 0.971540093421936,
+"logreg": 0.974304735660553
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 2,
+"seed": 2,
+"ncm": 0.9676370024681091,
+"logreg": 0.9726784825325012
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 2,
+"seed": 3,
+"ncm": 0.9656854867935181,
+"logreg": 0.9702390432357788
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 2,
+"seed": 4,
+"ncm": 0.9677996635437012,
+"logreg": 0.9710522294044495
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 4,
+"seed": 0,
+"ncm": 0.9830867052078247,
+"logreg": 0.9869897365570068
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 4,
+"seed": 1,
+"ncm": 0.9754431843757629,
+"logreg": 0.9799967408180237
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 4,
+"seed": 2,
+"ncm": 0.9835745692253113,
+"logreg": 0.9871523976325989
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 4,
+"seed": 3,
+"ncm": 0.9790209531784058,
+"logreg": 0.9827614426612854
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 4,
+"seed": 4,
+"ncm": 0.9767441749572754,
+"logreg": 0.9817856550216675
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 8,
+"seed": 0,
+"ncm": 0.9853634834289551,
+"logreg": 0.9908928275108337
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 8,
+"seed": 1,
+"ncm": 0.9835745692253113,
+"logreg": 0.9923564791679382
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 8,
+"seed": 2,
+"ncm": 0.9834119081497192,
+"logreg": 0.9895917773246765
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 8,
+"seed": 3,
+"ncm": 0.9853634834289551,
+"logreg": 0.991055428981781
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 8,
+"seed": 4,
+"ncm": 0.9860140085220337,
+"logreg": 0.9917059540748596
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 16,
+"seed": 0,
+"ncm": 0.9874776601791382,
+"logreg": 0.9933322668075562
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 16,
+"seed": 1,
+"ncm": 0.9879655241966248,
+"logreg": 0.9931696057319641
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 16,
+"seed": 2,
+"ncm": 0.9886160492897034,
+"logreg": 0.9933322668075562
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 16,
+"seed": 3,
+"ncm": 0.9871523976325989,
+"logreg": 0.9934948682785034
+},
+{
+"backbone": "vit_b16_in21k",
+"shots": 16,
+"seed": 4,
+"ncm": 0.9886160492897034,
+"logreg": 0.99398273229599
+}
+]

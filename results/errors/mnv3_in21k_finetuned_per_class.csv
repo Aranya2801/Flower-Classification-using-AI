@@ -1,0 +1,103 @@
+cls,name,n_test,acc
+3,sweet pea,36,0.75
+95,camellia,71,0.7887323943661971
+30,carnation,32,0.84375
+42,sword lily,110,0.8454545454545455
+29,sweet william,65,0.8461538461538461
+73,rose,151,0.8609271523178808
+71,azalea,76,0.868421052631579
+87,cyclamen,134,0.8805970149253731
+67,bearded iris,34,0.8823529411764706
+98,bromelia,43,0.8837209302325582
+50,petunia,238,0.8907563025210085
+2,canterbury bells,20,0.9
+15,globe flower,21,0.9047619047619048
+66,spring crocus,22,0.9090909090909091
+83,columbine,66,0.9090909090909091
+10,snapdragon,67,0.9104477611940298
+28,artichoke,58,0.9137931034482759
+61,japanese anemone,35,0.9142857142857143
+39,lenten rose,47,0.9148936170212766
+89,canna lily,62,0.9193548387096774
+31,garden phlox,25,0.92
+18,balloon flower,29,0.9310344827586207
+81,clematis,92,0.9347826086956522
+94,bougainvillea,108,0.9351851851851852
+90,hippeastrum,56,0.9464285714285714
+100,trumpet creeper,38,0.9473684210526315
+21,pincushion flower,39,0.9487179487179487
+20,fire lily,20,0.95
+88,watercress,164,0.9512195121951219
+24,grape hyacinth,21,0.9523809523809523
+25,corn poppy,21,0.9523809523809523
+52,primula,73,0.958904109589041
+5,tiger lily,25,0.96
+47,buttercup,51,0.9607843137254902
+8,monkshood,26,0.9615384615384616
+92,pink quill,26,0.9615384615384616
+82,hibiscus,111,0.963963963963964
+77,lotus,117,0.9658119658119658
+17,peruvian lily,62,0.967741935483871
+74,thorn apple,100,0.97
+11,colt's foot,67,0.9701492537313433
+40,barbeton daisy,107,0.9719626168224299
+19,giant white arum lily,36,0.9722222222222222
+85,tree mallow,38,0.9736842105263158
+41,daffodil,39,0.9743589743589743
+1,hard-leaved pocket orchid,40,0.975
+84,desert-rose,43,0.9767441860465116
+86,magnolia,43,0.9767441860465116
+75,morning glory,87,0.9770114942528736
+4,wild geranium,45,0.9777777777777777
+27,stemless gentian,46,0.9782608695652174
+96,mallow,46,0.9782608695652174
+72,water lily,174,0.9827586206896551
+97,mexican petunia,62,0.9838709677419355
+51,wild pansy,65,0.9846153846153847
+93,foxglove,142,0.9859154929577465
+49,common dandelion,72,0.9861111111111112
+43,poinsettia,73,0.9863013698630136
+64,californian poppy,82,0.9878048780487805
+79,anthurium,85,0.9882352941176471
+36,cape flower,88,0.9886363636363636
+45,wallflower,176,0.9886363636363636
+0,pink primrose,20,1.0
+6,moon orchid,20,1.0
+7,bird of paradise,65,1.0
+9,globe thistle,25,1.0
+12,king protea,29,1.0
+13,spear thistle,28,1.0
+14,yellow iris,29,1.0
+16,purple coneflower,65,1.0
+22,fritillary,71,1.0
+23,red ginger,22,1.0
+26,prince of wales feathers,20,1.0
+32,love in the mist,26,1.0
+33,mexican aster,20,1.0
+34,alpine sea holly,23,1.0
+35,ruby-lipped cattleya,55,1.0
+37,great masterwort,36,1.0
+38,siam tulip,21,1.0
+44,bolero deep blue,20,1.0
+46,marigold,47,1.0
+48,oxeye daisy,29,1.0
+53,sunflower,41,1.0
+54,pelargonium,51,1.0
+55,bishop of llandaff,89,1.0
+56,gaura,47,1.0
+57,geranium,94,1.0
+58,orange dahlia,47,1.0
+59,pink-yellow dahlia?,89,1.0
+60,cautleya spicata,30,1.0
+62,black-eyed susan,34,1.0
+63,silverbush,32,1.0
+65,osteospermum,41,1.0
+68,windflower,34,1.0
+69,tree poppy,42,1.0
+70,gazania,58,1.0
+76,passion flower,231,1.0
+78,toad lily,21,1.0
+80,frangipani,146,1.0
+91,bee balm,46,1.0
+99,blanket flower,29,1.0
+101,blackberry lily,28,1.0

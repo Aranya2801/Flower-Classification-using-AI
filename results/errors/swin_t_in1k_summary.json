@@ -1,0 +1,182 @@
+{
+ "n_errors": 529,
+ "worst_pairs": [
+  {
+   "true": "petunia",
+   "pred": "hibiscus",
+   "count": 19,
+   "true_id": 50,
+   "pred_id": 82
+  },
+  {
+   "true": "petunia",
+   "pred": "morning glory",
+   "count": 18,
+   "true_id": 50,
+   "pred_id": 75
+  },
+  {
+   "true": "petunia",
+   "pred": "azalea",
+   "count": 13,
+   "true_id": 50,
+   "pred_id": 71
+  },
+  {
+   "true": "passion flower",
+   "pred": "bee balm",
+   "count": 9,
+   "true_id": 76,
+   "pred_id": 91
+  },
+  {
+   "true": "petunia",
+   "pred": "pink primrose",
+   "count": 9,
+   "true_id": 50,
+   "pred_id": 0
+  },
+  {
+   "true": "common dandelion",
+   "pred": "colt's foot",
+   "count": 9,
+   "true_id": 49,
+   "pred_id": 11
+  },
+  {
+   "true": "cyclamen",
+   "pred": "sweet pea",
+   "count": 6,
+   "true_id": 87,
+   "pred_id": 3
+  },
+  {
+   "true": "wallflower",
+   "pred": "buttercup",
+   "count": 6,
+   "true_id": 45,
+   "pred_id": 47
+  },
+  {
+   "true": "camellia",
+   "pred": "mallow",
+   "count": 6,
+   "true_id": 95,
+   "pred_id": 96
+  },
+  {
+   "true": "sword lily",
+   "pred": "bearded iris",
+   "count": 5,
+   "true_id": 42,
+   "pred_id": 67
+  },
+  {
+   "true": "sword lily",
+   "pred": "desert-rose",
+   "count": 4,
+   "true_id": 42,
+   "pred_id": 84
+  },
+  {
+   "true": "snapdragon",
+   "pred": "globe flower",
+   "count": 4,
+   "true_id": 10,
+   "pred_id": 15
+  },
+  {
+   "true": "sweet william",
+   "pred": "garden phlox",
+   "count": 4,
+   "true_id": 29,
+   "pred_id": 31
+  },
+  {
+   "true": "azalea",
+   "pred": "bougainvillea",
+   "count": 4,
+   "true_id": 71,
+   "pred_id": 94
+  },
+  {
+   "true": "petunia",
+   "pred": "sweet william",
+   "count": 4,
+   "true_id": 50,
+   "pred_id": 29
+  }
+ ],
+ "worst_classes": [
+  {
+   "cls": 50,
+   "name": "petunia",
+   "n_test": 238,
+   "acc": 0.6386554621848739
+  },
+  {
+   "cls": 3,
+   "name": "sweet pea",
+   "n_test": 36,
+   "acc": 0.75
+  },
+  {
+   "cls": 42,
+   "name": "sword lily",
+   "n_test": 110,
+   "acc": 0.7545454545454545
+  },
+  {
+   "cls": 95,
+   "name": "camellia",
+   "n_test": 71,
+   "acc": 0.7605633802816901
+  },
+  {
+   "cls": 97,
+   "name": "mexican petunia",
+   "n_test": 62,
+   "acc": 0.7903225806451613
+  },
+  {
+   "cls": 87,
+   "name": "cyclamen",
+   "n_test": 134,
+   "acc": 0.7910447761194029
+  },
+  {
+   "cls": 82,
+   "name": "hibiscus",
+   "n_test": 111,
+   "acc": 0.7927927927927928
+  },
+  {
+   "cls": 44,
+   "name": "bolero deep blue",
+   "n_test": 20,
+   "acc": 0.8
+  },
+  {
+   "cls": 81,
+   "name": "clematis",
+   "n_test": 92,
+   "acc": 0.8043478260869565
+  },
+  {
+   "cls": 10,
+   "name": "snapdragon",
+   "n_test": 67,
+   "acc": 0.8059701492537313
+  }
+ ],
+ "classes_at_100": 22,
+ "agreement": {
+  "both_right": 5601,
+  "only_first": 19,
+  "only_second": 506,
+  "both_wrong": 23,
+  "second": "swin_t_in22k_test_logits.npy"
+ },
+ "ensemble_top1": 0.9938201333550171,
+ "ensemble_errors": 38
+}
