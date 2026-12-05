@@ -1,0 +1,12 @@
+# ImageNet-1k val top-1 at 224px, copied from timm's results/results-imagenet.csv
+# https://github.com/huggingface/pytorch-image-models/blob/main/results/results-imagenet.csv
+# swin_t_in22k and mnv3_in21k are pretrain-only checkpoints with no 1k head, so not listed
+backbone,timm_name,imagenet_top1,params_m
+resnet50_gluon,resnet50.gluon_in1k,77.580,25.56
+resnet50_a1,resnet50.a1_in1k,80.382,25.56
+effnet_b0,efficientnet_b0.ra_in1k,77.698,5.29
+mnv3_in1k,mobilenetv3_large_100.ra_in1k,75.784,5.48
+mnv3_in21k_ft1k,mobilenetv3_large_100.miil_in21k_ft_in1k,77.920,5.48
+convnext_nano,convnext_nano.d1h_in1k,80.762,15.59
+swin_t_in1k,swin_tiny_patch4_window7_224.ms_in1k,81.388,28.29
+vit_b16_in21k,vit_base_patch16_224.orig_in21k_ft_in1k,81.782,86.57
