@@ -135,14 +135,16 @@ def fig_reliability(name, T):
     plt.close(fig)
 
 
-def fig_finetune(name):
-    log = json.load(open(RES / "finetune" / f"{name}_log.json"))
-    ep = [r["epoch"] for r in log]
+def fig_finetune(names):
     fig, axes = plt.subplots(1, 2, figsize=(8, 3))
-    axes[0].plot(ep, [r["loss"] for r in log], color=COLORS[0], lw=2)
+    for col, name in zip(COLORS, names):
+        log = json.load(open(RES / "finetune" / f"{name}_log.json"))
+        ep = [r["epoch"] for r in log]
+        axes[0].plot(ep, [r["loss"] for r in log], color=col, lw=2, label=PRETTY.get(name, name))
+        axes[1].plot(ep, [r["train_acc"] * 100 for r in log], color=col, lw=2)
     axes[0].set_ylabel("train loss (label smoothing 0.1)")
-    axes[1].plot(ep, [r["train_acc"] * 100 for r in log], color=COLORS[0], lw=2)
     axes[1].set_ylabel("train accuracy, augmented (%)")
+    axes[0].legend(fontsize=7)
     for a in axes:
         a.set_xlabel("epoch")
     fig.savefig(FIG / "finetune_curve.png")
@@ -235,12 +237,11 @@ def main():
     # the worst-calibrated probe is the interesting one to look at
     worst = max(lp, key=lambda n: lp[n]["ece"])
     fig_reliability(worst, lp[worst]["temperature"])
-    for p in (RES / "finetune").glob("*_log.json") if (RES / "finetune").exists() else []:
-        fig_finetune(p.stem[:-4])
-    errs = sorted((RES / "errors").glob("*_summary.json")) if (RES / "errors").exists() else []
-    probe_err = [p for p in errs if "finetuned" not in p.stem]
-    if probe_err:
-        fig_confusions(probe_err[0])
+    ft = sorted(p.stem[:-4] for p in (RES / "finetune").glob("*_log.json")) if (RES / "finetune").exists() else []
+    if ft:
+        fig_finetune(ft)
+    if (RES / "errors" / "swin_t_in1k_summary.json").exists():
+        fig_confusions(RES / "errors" / "swin_t_in1k_summary.json")
     tables(lp)
     print("figures ->", FIG, " tables ->", RES / "tables.md")
 

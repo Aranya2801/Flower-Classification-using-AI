@@ -1,12 +1,18 @@
-"""Classify your own flower photo with the fine-tuned MobileNetV3 (ImageNet-21k pretrained).
+"""Classify your own flower photos.
 
-    python scripts/predict.py path/to/photo.jpg
-    python scripts/predict.py photo.jpg --weights features/mnv3_in21k_finetuned.pt --top 5
+Default model is the best one from the study: frozen Swin-T (ImageNet-22k)
+features + the logistic regression probe saved in results/probes/. The
+backbone weights download from GitHub on first use (about 110 MB).
+
+    python scripts/predict.py photo.jpg
+    python scripts/predict.py a.jpg b.jpg --backbone mnv3_in21k --top 5
+    python scripts/predict.py photo.jpg --finetuned features/mnv3_in21k_finetuned.pt --backbone mnv3_in21k
 """
 import argparse
 import sys
 from pathlib import Path
 
+import numpy as np
 import torch
 from PIL import Image
 
@@ -18,22 +24,34 @@ from flowerclf.data import REPO, class_names, eval_transform  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("images", nargs="+")
-    ap.add_argument("--backbone", default="mnv3_in21k")
-    ap.add_argument("--weights", default=None)
+    ap.add_argument("--backbone", default="swin_t_in22k")
+    ap.add_argument("--finetuned", default=None, help="state dict from finetune.py instead of a probe")
     ap.add_argument("--top", type=int, default=3)
     args = ap.parse_args()
 
-    weights = args.weights or REPO / "features" / f"{args.backbone}_finetuned.pt"
-    model = backbones.create(args.backbone, num_classes=102)
-    model.load_state_dict(torch.load(weights, map_location="cpu"))
-    model.eval()
-    tf = eval_transform(*backbones.norm_stats(args.backbone))
     names = class_names()
+    tf = eval_transform(*backbones.norm_stats(args.backbone))
+    if args.finetuned:
+        model = backbones.create(args.backbone, num_classes=102)
+        model.load_state_dict(torch.load(args.finetuned, map_location="cpu"))
+        T = 1.0
+    else:
+        model = backbones.create(args.backbone)
+        pr = np.load(REPO / "results" / "probes" / f"{args.backbone}.npz")
+        T = float(pr["temperature"])
+    model.eval()
 
     for path in args.images:
         x = tf(Image.open(path).convert("RGB"))[None]
         with torch.inference_mode():
-            p = torch.softmax(0.5 * (model(x) + model(x.flip(3))), 1)[0]
+            out = 0.5 * (model(x) + model(x.flip(3)))
+        if args.finetuned:
+            z = out[0].numpy()
+        else:
+            f = (out[0].numpy() - pr["mean"]) / pr["scale"]
+            z = np.full(102, -1e4)
+            z[pr["classes"]] = pr["coef"] @ f + pr["intercept"]
+        p = torch.softmax(torch.from_numpy(z / T), 0)
         conf, idx = p.topk(args.top)
         print(path)
         for c, i in zip(conf, idx):

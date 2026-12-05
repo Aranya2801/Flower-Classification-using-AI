@@ -33,24 +33,25 @@ def confusion_report(z, y, names, top=15):
 
 
 class GradCAM:
-    def __init__(self, model, layer):
+    """Grad-CAM on the last spatial feature map. Uses timm's forward_features /
+    forward_head split instead of module hooks: hooks clash with the in-place
+    hardswish in MobileNetV3, and its conv_head runs after pooling anyway."""
+
+    def __init__(self, model):
         self.model = model
-        self.acts = None
-        self.grads = None
-        layer.register_forward_hook(lambda m, i, o: setattr(self, "acts", o))
-        layer.register_full_backward_hook(lambda m, gi, go: setattr(self, "grads", go[0]))
 
     def __call__(self, x, cls=None):
         self.model.eval()
-        x = x.clone().requires_grad_(True)
-        z = self.model(x)
+        feats = self.model.forward_features(x)
+        feats.retain_grad()
+        z = self.model.forward_head(feats)
         cls = z.argmax(1) if cls is None else torch.as_tensor(cls)
         self.model.zero_grad()
         z.gather(1, cls.view(-1, 1)).sum().backward()
-        w = self.grads.mean((2, 3), keepdim=True)
-        cam = torch.relu((w * self.acts).sum(1))
+        w = feats.grad.mean((2, 3), keepdim=True)
+        cam = torch.relu((w * feats).sum(1)).detach()
         cam = cam / cam.flatten(1).max(1).values.view(-1, 1, 1).clamp_min(1e-8)
-        return cam.detach(), z.detach()
+        return cam, z.detach()
 
 
 def gradcam_figure(backbone, out_png, n_right=4, n_wrong=4, seed=0):
@@ -65,8 +66,7 @@ def gradcam_figure(backbone, out_png, n_right=4, n_wrong=4, seed=0):
 
     model = backbones.create(backbone, num_classes=102)
     model.load_state_dict(torch.load(REPO / "features" / f"{backbone}_finetuned.pt", map_location="cpu"))
-    layer = model.conv_head if hasattr(model, "conv_head") else model.stages[-1]
-    cam = GradCAM(model, layer)
+    cam = GradCAM(model)
     mean, std = backbones.norm_stats(backbone)
     tf = eval_transform(mean, std)
 

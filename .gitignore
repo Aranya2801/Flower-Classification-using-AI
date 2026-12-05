@@ -16,3 +16,6 @@ features/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# fitted probes are small and predict.py needs them
+!results/probes/*.npz

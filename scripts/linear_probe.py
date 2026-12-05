@@ -47,6 +47,12 @@ def run(name):
     fit_secs = time.time() - t0
     z = probe.logits(Xte)
     np.save(FEAT_DIR / f"{name}_test_logits.npy", z.astype(np.float32))
+    # small enough to commit, predict.py uses these
+    pdir = REPO / "results" / "probes"
+    pdir.mkdir(exist_ok=True)
+    np.savez(pdir / f"{name}.npz", mean=probe.scaler.mean_, scale=probe.scaler.scale_,
+             coef=probe.clf.coef_.astype(np.float32), intercept=probe.clf.intercept_,
+             classes=probe.clf.classes_, temperature=T)
 
     # same thing, but with C picked by dev NLL instead of dev accuracy
     best_nll = min(sweep, key=lambda r: r["dev_nll"])
