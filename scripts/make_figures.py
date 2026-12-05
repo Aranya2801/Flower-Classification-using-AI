@@ -30,6 +30,15 @@ PRETTY = {
     "swin_t_in1k": "Swin-T (1k)",
     "swin_t_in22k": "Swin-T (22k)",
     "vit_b16_in21k": "ViT-B/16 (21k->1k)",
+    "clip_b32_laion2b": "CLIP ViT-B/32 (LAION-2B)",
+    "clip_b16_laion400m": "CLIP ViT-B/16 (LAION-400M)",
+    "dinov2_s14": "DINOv2 ViT-S/14 (LVD-142M)",
+}
+
+PRETRAIN = {
+    "clip_b32_laion2b": "LAION-2B image-text",
+    "clip_b16_laion400m": "LAION-400M image-text",
+    "dinov2_s14": "LVD-142M self-sup.",
 }
 
 plt.rcParams.update({
@@ -101,11 +110,23 @@ def fig_few_shot(lp, pick):
             ax.errorbar(shots, m, yerr=s, color=col, ls=ls, lw=2 if ls == "-" else 1.2, marker="o", ms=4,
                         capsize=2, label=PRETTY.get(n, n) if key == "logreg" else None)
         full_rows.append(n)
+    zs = RES / "zero_shot.json"
+    if zs.exists():
+        z = json.load(open(zs))
+        vals = []
+        for col, n in zip(COLORS, pick):
+            if n in z:
+                v = z[n]["flower_photo"]["top1"] * 100
+                vals.append(v)
+                ax.axhline(v, color=col, lw=1, ls=":")
+        if vals:
+            ax.text(5, min(vals) - 0.8, f"CLIP zero-shot, no images ({min(vals):.1f}-{max(vals):.1f}%)",
+                    fontsize=7, color=INK2, va="top")
     ax.set_xscale("log", base=2)
     ax.set_xticks([1, 2, 4, 8, 16], ["1", "2", "4", "8", "16"])
     ax.set_xlabel("training images per class")
     ax.set_ylabel("top-1 on test (%)")
-    ax.set_title("Few-shot: solid = logistic regression, dashed = nearest class mean", loc="left",
+    ax.set_title("Few-shot: solid = logistic regression, dashed = NCM, dotted = CLIP zero-shot", loc="left",
                  fontsize=9, color=INK)
     ax.legend(fontsize=7, loc="lower right")
     fig.savefig(FIG / "few_shot.png")
@@ -185,11 +206,13 @@ def tables(lp):
         pre = "22k" if "22k" in n else ("21k" if "21k" in n else "1k")
         if n.endswith("ft1k") or n == "vit_b16_in21k":
             pre = "21k -> 1k"
+        pre = PRETRAIN.get(n, pre)
         lines.append(f"| {PRETTY.get(n, n)} | {pre} | {r['dim']} | {r['best_C']} | {r['top1']*100:.2f} | "
                      f"{r['top5']*100:.2f} | {r['mean_class_acc']*100:.2f} | {r['knn10_top1']*100:.2f} | "
                      f"{r['ncm_top1']*100:.2f} | {r['ece']*100:.1f} | {r['ece_ts']*100:.1f} | "
-                     f"{r['temperature']:.2f} | {r['extract_minutes']:.1f} |")
-    out = ["## Linear probe", ""] + lines + [""]
+                     f"{r['temperature']:.2f}{'*' if r.get('temperature_at_grid_edge') else ''} | "
+                     f"{r['extract_minutes']:.1f} |")
+    out = ["## Linear probe", ""] + lines + ["", "\\* dev split classified perfectly, so the temperature has no optimum and stops at the grid edge.", ""]
 
     fs = RES / "few_shot.json"
     if fs.exists():
@@ -214,6 +237,15 @@ def tables(lp):
                 cells.append(f"{np.mean(v):.1f} +- {np.std(v):.1f}")
             out.append(f"| {PRETTY.get(n, n)} | " + " | ".join(cells) + " |")
 
+    zs = RES / "zero_shot.json"
+    if zs.exists():
+        z = json.load(open(zs))
+        out += ["", "## CLIP zero-shot (no training images)", "",
+                "| model | prompt | top-1 | top-5 | mean/class | ECE |", "|---|---|---|---|---|---|"]
+        for n, d in z.items():
+            for r in d.values():
+                out.append(f"| {PRETTY.get(n, n)} | `{r['template']}` | {r['top1']*100:.2f} | {r['top5']*100:.2f} | "
+                           f"{r['mean_class_acc']*100:.2f} | {r['ece']*100:.1f} |")
     for p in sorted((RES / "finetune").glob("*.json")) if (RES / "finetune").exists() else []:
         if p.stem.endswith("_log"):
             continue
@@ -231,8 +263,8 @@ def main():
     fig_imagenet(lp)
     if (RES / "few_shot.json").exists():
         ranked = sorted(lp, key=lambda n: -lp[n]["top1"])
-        pick = [n for n in ["vit_b16_in21k", "swin_t_in22k", "swin_t_in1k", "resnet50_gluon", "resnet50_a1", "mnv3_in1k"]
-                if n in lp] or ranked[:5]
+        pick = [n for n in ["dinov2_s14", "swin_t_in22k", "clip_b16_laion400m", "clip_b32_laion2b",
+                            "mnv3_in21k", "swin_t_in1k"] if n in lp] or ranked[:5]
         fig_few_shot(lp, pick)
     # the worst-calibrated probe is the interesting one to look at
     worst = max(lp, key=lambda n: lp[n]["ece"])
