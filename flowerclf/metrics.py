@@ -49,7 +49,11 @@ def nll(logits, y):
 
 def fit_temperature(logits, y, lo=0.05, hi=20.0):
     """1-D search over T on log scale minimising NLL. LBFGS kept giving me
-    negative temperatures on a couple of runs so I just do a grid + refine."""
+    negative temperatures on a couple of runs so I just do a grid + refine.
+
+    If every calibration example is classified correctly the NLL keeps going
+    down as T -> 0, so the answer just sits on the lower edge of the grid.
+    Callers can check for that with `t <= lo * 1.1`."""
     logits = torch.as_tensor(logits).float()
     y = torch.as_tensor(y).long()
     grid = np.exp(np.linspace(np.log(lo), np.log(hi), 200))

@@ -9,6 +9,7 @@ backbone weights download from GitHub on first use (about 110 MB).
     python scripts/predict.py photo.jpg --finetuned features/mnv3_in21k_finetuned.pt --backbone mnv3_in21k
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -38,7 +39,9 @@ def main():
     else:
         model = backbones.create(args.backbone)
         pr = np.load(REPO / "results" / "probes" / f"{args.backbone}.npz")
-        T = float(pr["temperature"])
+        info = json.load(open(REPO / "results" / "linear_probe" / f"{args.backbone}.json"))
+        # a temperature stuck at the grid edge is meaningless (see metrics.fit_temperature)
+        T = 1.0 if info.get("temperature_at_grid_edge") else float(pr["temperature"])
     model.eval()
 
     for path in args.images:

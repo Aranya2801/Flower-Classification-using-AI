@@ -75,6 +75,8 @@ def run(name):
         nll=nll(z, yte),
         ece=ece(p_raw, yte),
         temperature=T,
+        # dev set classified perfectly -> NLL has no minimum, T is just the grid edge
+        temperature_at_grid_edge=bool(T <= 0.05 * 1.1),
         nll_ts=nll(z / T, yte),
         ece_ts=ece(p_ts, yte),
         nllC=best_nll["C"],

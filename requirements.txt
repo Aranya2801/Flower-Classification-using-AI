@@ -8,3 +8,6 @@ scikit-learn
 matplotlib
 pillow
 pytest
+# CLIP and DINOv2 backbones
+open_clip_torch>=2.20
+onnxruntime>=1.16
