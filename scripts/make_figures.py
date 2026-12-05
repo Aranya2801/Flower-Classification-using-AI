@@ -236,11 +236,17 @@ def main():
         fig_few_shot(lp, pick)
     # the worst-calibrated probe is the interesting one to look at
     worst = max(lp, key=lambda n: lp[n]["ece"])
-    fig_reliability(worst, lp[worst]["temperature"])
+    if (REPO / "features" / f"{worst}_test_logits.npy").exists():
+        fig_reliability(worst, lp[worst]["temperature"])
+    else:
+        print(f"skipping reliability.png: run linear_probe.py first to get {worst}_test_logits.npy")
     ft = sorted(p.stem[:-4] for p in (RES / "finetune").glob("*_log.json")) if (RES / "finetune").exists() else []
     if ft:
         fig_finetune(ft)
-    if (RES / "errors" / "swin_t_in1k_summary.json").exists():
+    from flowerclf.data import default_image_dir
+    if not Path(default_image_dir()).exists():
+        print("skipping confused_pairs.png: images not found, see scripts/prepare_data.py")
+    elif (RES / "errors" / "swin_t_in1k_summary.json").exists():
         fig_confusions(RES / "errors" / "swin_t_in1k_summary.json")
     tables(lp)
     print("figures ->", FIG, " tables ->", RES / "tables.md")
