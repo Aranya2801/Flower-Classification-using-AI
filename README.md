@@ -1,631 +1,381 @@
-<div align="center">
+# Flower classification on Oxford Flowers-102
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=🌸%20FlowerAI&fontSize=80&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Multi-Modal%20Botanical%20Intelligence%20Network%20(MBIN)&descAlignY=52&descAlign=50" width="100%"/>
+If you want to recognise flower species from a handful of photos, which helps
+more: a better architecture, a model with higher ImageNet accuracy, or a model
+pretrained on more data?
 
-<p align="center">
-  <a href="https://github.com/your-username/flower-ai/stargazers"><img src="https://img.shields.io/github/stars/your-username/flower-ai?style=for-the-badge&logo=github&color=FFD700" alt="Stars"/></a>
-  <a href="https://github.com/your-username/flower-ai/network/members"><img src="https://img.shields.io/github/forks/your-username/flower-ai?style=for-the-badge&logo=github&color=4A90D9" alt="Forks"/></a>
-  <a href="https://github.com/your-username/flower-ai/issues"><img src="https://img.shields.io/github/issues/your-username/flower-ai?style=for-the-badge&color=FF6B6B" alt="Issues"/></a>
-  <a href="https://github.com/your-username/flower-ai/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License"/></a>
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/PyTorch-2.2+-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
-  <img src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
-  <img src="https://img.shields.io/badge/Kubernetes-Scalable-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes"/>
-</p>
+This repo is a small study on the standard [Oxford 102 Flowers](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/)
+benchmark (Nilsback & Zisserman, 2008). I took ten ImageNet-pretrained backbones,
+froze them, and trained only a linear classifier on the official 20 images per
+class. Then I looked at few-shot behaviour, calibration, full fine-tuning, label
+overlap with ImageNet-22k, and the mistakes the models make.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/EfficientNet-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/ViT-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/ConvNeXt-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Swin_Transformer-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/CLIP-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/DINOv2-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/RAG_Pipeline-✓-success?style=flat-square"/>
-  <img src="https://img.shields.io/badge/XAI_Dashboard-✓-success?style=flat-square"/>
-</p>
+Everything ran on a 2-core CPU with no GPU, so the models are small to mid-sized
+and the whole pipeline is cheap to reproduce.
 
-<h3>🏆 A production-grade, research-quality AI ecosystem for intelligent botanical recognition, disease detection, smart garden assistance, and botanical knowledge retrieval.</h3>
+![frozen backbones](figures/backbones.png)
 
-<p align="center">
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-api-docs">API</a> •
-  <a href="#-research">Research</a> •
-  <a href="#-deployment">Deployment</a> •
-  <a href="#-citation">Citation</a>
-</p>
+## Main findings
 
-</div>
+1. Pretraining data has a much bigger effect than architecture. The same Swin-T
+   goes from 91.4% (ImageNet-1k) to 99.3% (ImageNet-22k) top-1 with a linear
+   probe, and the same MobileNetV3-Large from 93.1% to 98.2%. With 22k features,
+   a nearest-class-mean classifier with no trained weights reaches 99.2%, and
+   one photo per class is enough for 93-95%.
+2. ImageNet accuracy does not predict flower accuracy among the 1k-only models.
+   MobileNetV3, the weakest of them on ImageNet (75.8%), gives the best flower
+   features (93.1%). ConvNeXt-nano (80.8% on ImageNet) gives the worst (87.0%).
+   ResNet-50 trained with the heavy "A1" recipe is 2.8 points better on ImageNet
+   than the old gluon ResNet-50 and no better on flowers.
+3. For MobileNetV3, the extra ImageNet-1k fine-tuning stage after 21k
+   pretraining costs 3.6 points (98.2% -> 94.6%). ViT-B/16 went through the same
+   two stages and still gets 99.3%, so this does not hold for every model.
+4. Label overlap doesn't explain the 22k gain. 53 of the 102 flower names are
+   exact ImageNet-22k categories (only one, artichoke, is in ImageNet-1k), yet
+   Swin-T 22k improves about as much on the other 49 classes.
+5. The way the probe is tuned decides how well calibrated it is. Picking the L2
+   strength by validation accuracy gave probes with up to 13.5% expected
+   calibration error, and every one of the ten was under-confident (fitted
+   temperature below 1). Picking it by validation NLL
+   cost at most 0.4 points of accuracy and kept ECE at or under 5.3%, with no
+   temperature scaling.
+6. Full fine-tuning was not worth it here. With a fixed recipe and 20 images
+   per class, fine-tuning helped the 1k MobileNetV3 (93.1% -> 94.5%) and hurt the
+   21k one (98.2% -> 95.8%), and both fine-tuned models ended up badly
+   under-confident (ECE above 20%).
 
----
+## Setup
 
-## 📊 Project Statistics
+### Data
 
-<div align="center">
-  
-| Metric | Value |
-|--------|-------|
-| 🌸 Flower Species Supported | **102 Oxford + 5,000 Custom** |
-| 🦠 Disease Classes | **38 PlantVillage + 27 PlantDoc** |
-| 🧠 AI Models | **7 SOTA Architectures** |
-| 📡 API Endpoints | **24 Production Endpoints** |
-| 🗄️ Databases | **5 (PostgreSQL, MongoDB, Redis, ChromaDB, FAISS)** |
-| 📱 Platforms | **Web + Mobile (Flutter) + API** |
-| ☁️ Cloud Support | **AWS + GCP + Azure** |
-| 🔬 Research Papers | **1 Novel Architecture (MBIN)** |
+Official split: train + val (10 + 10 images per class, 2040 total) for
+training, the official 6149-image test set for every number reported below. No
+hyperparameter was chosen on the test set. For choosing hyperparameters I hold
+out 4 images per class from train+val (seeded, `flowerclf/data.py:dev_split`),
+fit on the remaining 16, then refit on all 20 with the chosen setting.
 
-</div>
+### Backbones
 
----
+All from [timm](https://github.com/huggingface/pytorch-image-models).
+Every image is resized to 256 (bicubic) and centre-cropped to 224, the same for
+every model, with each model's own normalisation. Features are the pooled
+pre-classifier activations. The training set gets both the image and its mirror
+image; at test time the two feature vectors are averaged.
 
-## 🌟 Features
+| short name | timm checkpoint | pretraining |
+|---|---|---|
+| resnet50_gluon | `resnet50.gluon_in1k` | ImageNet-1k |
+| resnet50_a1 | `resnet50.a1_in1k` | ImageNet-1k ("ResNet strikes back" A1) |
+| effnet_b0 | `efficientnet_b0.ra_in1k` | ImageNet-1k |
+| convnext_nano | `convnext_nano.d1h_in1k` | ImageNet-1k |
+| swin_t_in1k | `swin_tiny_patch4_window7_224.ms_in1k` | ImageNet-1k |
+| swin_t_in22k | `swin_tiny_patch4_window7_224.ms_in22k` | ImageNet-22k |
+| mnv3_in1k | `mobilenetv3_large_100.ra_in1k` | ImageNet-1k |
+| mnv3_in21k | `mobilenetv3_large_100.miil_in21k` | ImageNet-21k (MIIL) |
+| mnv3_in21k_ft1k | `mobilenetv3_large_100.miil_in21k_ft_in1k` | 21k, then fine-tuned on 1k |
+| vit_b16_in21k | `vit_base_patch16_224.orig_in21k_ft_in1k` | 21k, then fine-tuned on 1k |
 
-<table>
-<tr>
-<td width="50%">
+### Classifiers on frozen features
 
-### 🔬 Core AI Capabilities
-- **Multi-Model Ensemble** — EfficientNet-B7, ConvNeXt-XL, ViT-L/16, Swin-L, CLIP, DINOv2
-- **Explainable AI** — Grad-CAM++, SHAP, Attention Rollout
-- **Disease Detection** — PlantVillage + PlantDoc multi-label classification
-- **Confidence Calibration** — Temperature scaling + ensemble uncertainty
-- **Zero-Shot Classification** — CLIP-powered open-vocabulary recognition
-- **Self-Supervised Features** — DINOv2 embeddings for similarity search
+- logistic regression (L-BFGS, standardised features, C from a grid of 10 values)
+- nearest class mean with cosine similarity (features centred first)
+- 10-nearest-neighbour vote
 
-</td>
-<td width="50%">
+### Fine-tuning
 
-### 🌱 Smart Garden System
-- **RAG Chatbot** — LangChain + ChromaDB + GPT-4/Gemini botanical knowledge base
-- **Growth Forecasting** — LSTM + Temporal Fusion Transformer
-- **Recommendation Engine** — FAISS vector search + collaborative filtering
-- **Watering Scheduler** — Climate-aware adaptive scheduling
-- **Video Analytics** — YOLO v9 + DeepSORT tracking + temporal classification
-- **Mobile App** — Flutter cross-platform with real-time camera inference
+One fixed recipe, decided before looking at any test number:
+AdamW, lr 1e-3 for the new head and 1e-4 for the backbone, 5 warmup epochs then
+cosine, weight decay 0.05, label smoothing 0.1, random resized crop + flip +
+mild colour jitter (no hue jitter, since colour is a real cue for flowers),
+30 epochs, batch 32.
 
-</td>
-</tr>
-<tr>
-<td width="50%">
+## Results
 
-### ⚙️ MLOps & Engineering
-- **Experiment Tracking** — MLflow + Weights & Biases
-- **Data Versioning** — DVC with S3/GCS remote storage
-- **Pipeline Orchestration** — Apache Airflow + Prefect
-- **Model Registry** — MLflow Model Registry with staging/production
-- **CI/CD** — GitHub Actions with automated testing and deployment
-- **Monitoring** — Prometheus + Grafana + data/model drift detection
+### Linear probe, 20 images per class
 
-</td>
-<td width="50%">
+| backbone | pretrain | dim | C | top-1 | top-5 | mean/class | 10-NN | NCM | ECE | ECE after T | T | extract (min) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ViT-B/16 (21k->1k) | 21k -> 1k | 768 | 0.1 | 99.33 | 99.95 | 99.37 | 98.78 | 98.93 | 2.2 | 0.2 | 0.55 | 40.8 |
+| Swin-T (22k) | 22k | 768 | 1.0 | 99.32 | 99.95 | 99.39 | 99.01 | 99.19 | 0.3 | 0.3 | 0.93 | 20.7 |
+| MobileNetV3-L (21k) | 21k | 1280 | 30.0 | 98.16 | 99.79 | 98.37 | 96.80 | 95.61 | 0.7 | 0.5 | 0.80 | 2.6 |
+| MobileNetV3-L (21k->1k) | 21k -> 1k | 1280 | 0.1 | 94.57 | 98.91 | 95.34 | 88.52 | 88.49 | 8.3 | 0.7 | 0.55 | 3.5 |
+| MobileNetV3-L (1k) | 1k | 1280 | 0.03 | 93.10 | 98.81 | 94.15 | 86.71 | 86.21 | 13.5 | 0.7 | 0.51 | 2.3 |
+| Swin-T (1k) | 1k | 768 | 0.3 | 91.40 | 98.26 | 93.11 | 81.23 | 80.31 | 4.7 | 0.9 | 0.76 | 20.4 |
+| EfficientNet-B0 (1k) | 1k | 1280 | 1.0 | 90.32 | 97.69 | 91.22 | 84.13 | 82.53 | 1.1 | 3.1 | 0.74 | 4.6 |
+| ResNet-50 (gluon, 1k) | 1k | 2048 | 1.0 | 87.97 | 97.01 | 89.42 | 78.39 | 76.86 | 1.6 | 2.4 | 0.93 | 11.0 |
+| ResNet-50 (RSB A1, 1k) | 1k | 2048 | 0.1 | 87.82 | 97.09 | 89.13 | 76.91 | 75.13 | 11.9 | 1.7 | 0.58 | 13.0 |
+| ConvNeXt-nano (1k) | 1k | 640 | 0.1 | 86.99 | 96.96 | 88.42 | 72.09 | 71.56 | 9.7 | 0.9 | 0.71 | 7.9 |
 
-### 🔐 Production Security
-- **Authentication** — JWT + OAuth2 (Google, GitHub)
-- **RBAC** — Role-based access (Admin, Researcher, User, Guest)
-- **Rate Limiting** — Redis-backed sliding window algorithm
-- **Input Validation** — Pydantic v2 + image sanitization
-- **Secret Management** — HashiCorp Vault + AWS Secrets Manager
-- **API Security** — OWASP-compliant, CORS, CSRF protection
+`C` is the inverse L2 strength picked on the dev split. ECE is 15-bin expected
+calibration error. T is fitted on the dev split using the probe trained on the
+other 16 images per class, then applied to the final probe trained on all 20.
 
-</td>
-</tr>
-</table>
+### Pretraining data vs. architecture
 
----
+Same architecture, different pretraining data (linear probe top-1 / 1-shot NCM):
 
-## 🏛️ Architecture
+| architecture | ImageNet-1k | ImageNet-21k/22k | 21k then 1k |
+|---|---|---|---|
+| Swin-T | 91.40 / 46.1 | 99.32 / 93.6 | - |
+| MobileNetV3-L | 93.10 / 54.8 | 98.16 / 79.4 | 94.57 / 57.4 |
+| ResNet-50, two recipes | gluon 87.97 / 45.2, A1 87.82 / 41.1 | - | - |
 
-### System Architecture
+The 1k-only models don't follow ImageNet accuracy at all: Spearman rho between
+ImageNet top-1 and flower top-1 is -0.37 over those 6 models (small n, so read
+it as "no relationship", not as a real negative trend). MobileNetV3 was a
+surprise to me. It is the weakest of them on ImageNet and the best on flowers,
+and also the cheapest to run (2.3 min to embed the whole dataset on CPU vs 13
+for ResNet-50).
 
-```mermaid
-graph TB
-    subgraph "Client Layer"
-        WEB[Next.js Web App]
-        MOB[Flutter Mobile App]
-        API_CLIENT[API Client / SDK]
-    end
+The MobileNetV3 21k checkpoint loses 3.6 points when it is further fine-tuned on
+ImageNet-1k. ViT-B/16 went through the same 21k -> 1k route and still gets 99.33,
+so this is not a general rule. I don't have the 21k-only ViT weights to compare
+against directly.
 
-    subgraph "API Gateway"
-        NGINX[Nginx Load Balancer]
-        RATE[Rate Limiter - Redis]
-        AUTH[Auth Service - JWT/OAuth]
-    end
+![imagenet vs flowers](figures/imagenet_vs_flowers.png)
 
-    subgraph "FastAPI Backend"
-        PREDICT["predict - Classification"]
-        DISEASE["disease - Detection"]
-        CHAT["chatbot - RAG"]
-        RECOM["recommend - Similarity"]
-        GROWTH["growth - Forecasting"]
-        VIDEO["video - Analytics"]
-        XAI["explain - XAI Dashboard"]
-    end
+### Few-shot
 
-    subgraph "AI Models"
-        ENS[Ensemble Engine]
-        EFF[EfficientNet-B7]
-        VIT[ViT-L/16]
-        CNX[ConvNeXt-XL]
-        SWN[Swin-L]
-        CLIP_M[CLIP ViT-L/14]
-        DINO[DINOv2 ViT-L]
-        YOLO[YOLOv9]
-        LSTM[LSTM-TFT Forecaster]
-    end
+k images per class sampled from train+val, 5 random draws per k, tested on all
+6149 test images. There is no validation data at k = 1, so the logistic
+regression reuses the C picked for the full-data probe. That gives it a small
+unfair edge, which makes the nearest-class-mean results at 1-2 shots more
+impressive.
 
-    subgraph "Knowledge & Storage"
-        PG[(PostgreSQL)]
-        MG[(MongoDB)]
-        RD[(Redis Cache)]
-        CHROMA[(ChromaDB)]
-        FAISS_DB[(FAISS Index)]
-        S3[(S3 / GCS)]
-    end
+![few shot](figures/few_shot.png)
 
-    subgraph "RAG Pipeline"
-        LC[LangChain]
-        EMB[text-embedding-3-large]
-        VDB[Vector DB Router]
-        LLM[GPT-4o / Gemini Pro]
-    end
+Logistic regression (mean +- std over 5 draws):
 
-    subgraph "MLOps"
-        MLF[MLflow Registry]
-        WNB[Weights & Biases]
-        DVC_S[DVC Versioning]
-        AIR[Airflow DAGs]
-        PREF[Prefect Flows]
-    end
+| backbone | k=1 | k=2 | k=4 | k=8 | k=16 |
+|---|---|---|---|---|---|
+| ViT-B/16 (21k->1k) | 94.7 +- 0.6 | 97.4 +- 0.4 | 98.4 +- 0.3 | 99.1 +- 0.1 | 99.3 +- 0.0 |
+| Swin-T (22k) | 93.3 +- 0.8 | 97.2 +- 0.3 | 98.7 +- 0.3 | 99.1 +- 0.1 | 99.3 +- 0.0 |
+| MobileNetV3-L (21k) | 77.7 +- 0.7 | 88.7 +- 0.7 | 93.4 +- 0.6 | 95.9 +- 0.5 | 97.8 +- 0.2 |
+| MobileNetV3-L (21k->1k) | 54.0 +- 2.0 | 71.6 +- 1.5 | 83.0 +- 0.9 | 89.4 +- 0.5 | 93.7 +- 0.5 |
+| MobileNetV3-L (1k) | 50.5 +- 1.8 | 68.0 +- 1.3 | 80.6 +- 0.8 | 87.1 +- 0.7 | 91.9 +- 0.3 |
+| Swin-T (1k) | 45.6 +- 1.6 | 62.4 +- 1.6 | 76.6 +- 0.5 | 84.6 +- 0.4 | 90.1 +- 0.2 |
+| EfficientNet-B0 (1k) | 44.8 +- 1.2 | 61.2 +- 1.0 | 75.9 +- 0.7 | 84.3 +- 0.6 | 89.3 +- 0.9 |
+| ResNet-50 (gluon, 1k) | 42.5 +- 1.3 | 58.0 +- 0.8 | 71.6 +- 0.9 | 81.0 +- 0.4 | 87.0 +- 0.5 |
+| ResNet-50 (RSB A1, 1k) | 34.8 +- 1.1 | 51.1 +- 1.5 | 68.2 +- 0.6 | 78.3 +- 0.7 | 86.1 +- 0.2 |
+| ConvNeXt-nano (1k) | 36.9 +- 1.2 | 53.0 +- 1.2 | 67.9 +- 0.9 | 78.3 +- 0.8 | 85.4 +- 0.5 |
 
-    subgraph "Monitoring"
-        PROM[Prometheus]
-        GRAF[Grafana]
-        DRIFT[Drift Detector]
-    end
+Nearest class mean:
 
-    WEB --> NGINX
-    MOB --> NGINX
-    API_CLIENT --> NGINX
-    NGINX --> RATE --> AUTH
-    AUTH --> PREDICT & DISEASE & CHAT & RECOM & GROWTH & VIDEO & XAI
-    PREDICT --> ENS --> EFF & VIT & CNX & SWN & CLIP_M & DINO
-    DISEASE --> YOLO
-    GROWTH --> LSTM
-    CHAT --> LC --> EMB --> VDB --> CHROMA & FAISS_DB
-    VDB --> LLM
-    ENS --> PG & MG & RD & S3
-    MLF & WNB --> ENS
-    PROM --> GRAF
-    DRIFT --> PROM
-```
+| backbone | k=1 | k=2 | k=4 | k=8 | k=16 |
+|---|---|---|---|---|---|
+| ViT-B/16 (21k->1k) | 94.7 +- 0.6 | 97.0 +- 0.4 | 98.0 +- 0.3 | 98.5 +- 0.1 | 98.8 +- 0.1 |
+| Swin-T (22k) | 93.6 +- 0.6 | 96.8 +- 0.4 | 98.1 +- 0.3 | 98.8 +- 0.1 | 99.1 +- 0.0 |
+| MobileNetV3-L (21k) | 79.4 +- 0.9 | 88.6 +- 0.6 | 92.2 +- 0.7 | 94.0 +- 0.6 | 95.4 +- 0.2 |
+| MobileNetV3-L (21k->1k) | 57.4 +- 1.3 | 71.8 +- 0.7 | 80.4 +- 0.7 | 85.0 +- 0.3 | 88.0 +- 0.3 |
+| MobileNetV3-L (1k) | 54.8 +- 0.9 | 68.1 +- 0.5 | 77.4 +- 1.0 | 82.4 +- 0.5 | 85.6 +- 0.2 |
+| Swin-T (1k) | 46.1 +- 1.6 | 58.9 +- 1.2 | 70.1 +- 0.4 | 75.9 +- 0.3 | 79.8 +- 0.2 |
+| EfficientNet-B0 (1k) | 49.1 +- 1.2 | 62.2 +- 0.9 | 73.0 +- 0.6 | 78.6 +- 0.3 | 81.9 +- 0.4 |
+| ResNet-50 (gluon, 1k) | 45.2 +- 1.3 | 57.0 +- 0.3 | 66.5 +- 1.0 | 72.2 +- 0.5 | 76.1 +- 0.2 |
+| ResNet-50 (RSB A1, 1k) | 41.1 +- 1.3 | 53.9 +- 1.2 | 64.7 +- 0.6 | 70.2 +- 0.3 | 74.5 +- 0.5 |
+| ConvNeXt-nano (1k) | 35.6 +- 1.4 | 47.3 +- 0.8 | 58.1 +- 0.8 | 65.8 +- 0.5 | 70.6 +- 0.2 |
 
-### MBIN Research Architecture
+With 22k/21k features, one photo per class is enough for 93-95%. The 1k-only
+models need 16 per class to get to the same range as MobileNetV3-21k at 2 per
+class. At one shot the nearest-class-mean classifier matches or beats logistic
+regression for 9 of the 10 models, at two shots they are about even, and from
+four shots on the trained probe is ahead for every model, by up to 15 points
+for the 1k models at 16 shots.
 
-```mermaid
-graph LR
-    subgraph "Multi-Modal Input"
-        IMG[Flower Image]
-        ENV[Environmental Data]
-        KG[Botanical KG]
-        USR[User Garden Data]
-    end
+### Fine-tuning vs. frozen features
 
-    subgraph "Encoders"
-        VE[Visual Encoder - DINOv2]
-        EE[Environmental Encoder - LSTM]
-        KE[Knowledge Encoder - GAT]
-        UE[User Encoder - CF]
-    end
+Both MobileNetV3-L checkpoints, same recipe, same seed, 30 epochs on the 2040
+train+val images, about an hour each on the CPU:
 
-    subgraph "Cross-Modal Fusion"
-        CA[Cross-Attention]
-        MHA[Multi-Head Attention]
-        FUSE[Gated Fusion Layer]
-    end
+| MobileNetV3-L | linear probe top-1 | fine-tuned top-1 | fine-tuned ECE |
+|---|---|---|---|
+| ImageNet-1k | 93.10 | 94.47 | 24.4 |
+| ImageNet-21k | 98.16 | 95.79 | 21.8 |
 
-    subgraph "Output Heads"
-        CLS[Classification Head]
-        DIS[Disease Head]
-        REC[Recommendation Head]
-        GRW[Growth Head]
-    end
+![fine-tuning curves](figures/finetune_curve.png)
 
-    IMG --> VE --> CA
-    ENV --> EE --> CA
-    KG --> KE --> MHA
-    USR --> UE --> MHA
-    CA --> FUSE
-    MHA --> FUSE
-    FUSE --> CLS & DIS & REC & GRW
-```
+Both models reach close to 100% training accuracy by epoch 8, so most of the
+run is spent memorising 2040 images. For the 1k model that still beats its
+frozen features, which aren't very good for flowers to begin with. For the 21k
+model it wipes out more than it adds: the fine-tuned model gets 259 test images
+wrong versus 113 for the probe, and only 54 of the probe's mistakes get fixed.
+Fine-tuning closes the 1k-vs-21k gap from 5.1 points to 1.3, mostly by making
+the better model worse.
 
----
+The very high ECE comes from label smoothing (it caps the confidence the model
+learns to give) combined with near-perfect accuracy on training data. I didn't
+re-tune the recipe after seeing these numbers, since that would mean tuning on
+the test set. Linear-probe-then-fine-tune (initialise the head from the probe,
+then use a lower backbone learning rate) is the obvious thing to try next.
 
-## 📦 Repository Structure
+### Calibration
 
-```
-flower-ai/
-├── 📁 .github/
-│   ├── workflows/          # CI/CD pipelines
-│   ├── ISSUE_TEMPLATE/     # Bug/feature templates
-│   └── PULL_REQUEST_TEMPLATE/
-├── 📁 src/
-│   ├── api/                # FastAPI application
-│   │   ├── main.py         # App entry point
-│   │   ├── routers/        # Route handlers
-│   │   └── middleware/     # Auth, rate limiting
-│   ├── models/
-│   │   ├── architectures/  # EfficientNet, ViT, ConvNeXt, Swin, CLIP, DINOv2
-│   │   └── ensembles/      # Stacking, voting ensembles
-│   ├── training/           # Training loops, schedulers, losses
-│   ├── inference/          # Optimized inference engine
-│   ├── explainability/     # GradCAM, SHAP, Attention maps
-│   ├── rag/                # LangChain + ChromaDB RAG pipeline
-│   ├── recommendation/     # FAISS + collaborative filtering
-│   ├── growth/             # LSTM + TFT forecasting
-│   ├── video/              # YOLO + DeepSORT analytics
-│   ├── disease/            # PlantVillage disease detection
-│   ├── garden/             # Smart garden assistant
-│   └── security/           # Auth, RBAC, rate limiting
-├── 📁 frontend/            # Next.js web application
-├── 📁 mobile/              # Flutter mobile app
-├── 📁 infrastructure/
-│   ├── docker/             # Dockerfiles
-│   ├── kubernetes/         # K8s manifests
-│   ├── terraform/          # IaC for AWS/GCP
-│   └── monitoring/         # Prometheus + Grafana
-├── 📁 mlops/
-│   ├── mlflow/             # Experiment tracking
-│   ├── dvc/                # Data versioning
-│   └── airflow/            # Pipeline orchestration
-├── 📁 research/            # MBIN paper, notebooks
-├── 📁 scripts/             # Dataset download, setup
-├── 📁 tests/               # Unit, integration, e2e
-├── 📁 configs/             # YAML configuration files
-├── 📁 docs/                # Documentation
-├── docker-compose.yml
-├── requirements.txt
-├── environment.yml
-└── README.md
-```
+![reliability](figures/reliability.png)
 
----
+The plot shows the worst case, MobileNetV3 (1k) with C picked by dev
+accuracy. It is under-confident in every bin: predictions made with about 50%
+confidence are right about 80% of the time, and ECE is 13.5%. The numbers at
+the bottom of the bars are how many test images fall in each bin. A single
+temperature (T = 0.51, fitted on the 408 dev images) brings it to 0.7%.
 
-## 🚀 Quick Start
+Across the ten backbones:
 
-### Prerequisites
+- picked by dev accuracy, ECE ranged from 0.3% to 13.5%; four probes were above 8%
+- after temperature scaling every probe was at or below 3.1%, but on the
+  three that were already well calibrated (EfficientNet-B0, gluon ResNet-50,
+  Swin-T 22k) it made things the same or slightly worse, for example
+  EfficientNet-B0 went 1.1% -> 3.1%. A temperature fitted on 408 images
+  is noisy.
+- picking C by dev NLL instead gave ECE between 0.3% and 5.3% with no
+  temperature at all, and cost at most 0.38 points of top-1 (for gluon
+  ResNet-50 it was actually 1.3 points better)
 
-- Python 3.11+
-- Docker 24+ & Docker Compose v2
-- CUDA 12.1+ (for GPU training; CPU inference supported)
-- Node.js 20+ (frontend)
-- Flutter 3.19+ (mobile)
+Strong L2 regularisation shrinks the logits. That is why the accuracy-picked
+probes err on the under-confident side, the opposite of what deep nets usually do.
 
-### Option 1: Docker (Recommended)
+### Does ImageNet-22k already know these flowers?
+
+`scripts/label_overlap.py` matches each of the 102 class names against the
+synset names of ImageNet-1k and ImageNet-22k (timm ships them, so it runs offline).
+
+| | exact name match | partial match | no match |
+|---|---|---|---|
+| ImageNet-1k | 1 (artichoke) | 1 (rose) | 100 |
+| ImageNet-22k | 53 | 7 | 42 |
+
+Per-class test accuracy of the Swin-T linear probes, split by whether the class
+name is an exact ImageNet-22k category:
+
+| classes | n | Swin-T 1k | Swin-T 22k | gain |
+|---|---|---|---|---|
+| exact match in 22k | 53 | 92.7 | 99.4 | +6.7 |
+| not an exact match | 49 | 93.6 | 99.4 | +5.9 |
+
+If the 22k advantage came mostly from having trained on these exact labels,
+the first row should gain much more than the second. It gains a bit more, but
+the 22k model is just as good on the classes it has (as far as names go) never
+been trained to recognise.
+
+Two caveats. Name matching misses classes that ImageNet lists under a Latin
+or different common name, so "not an exact match" does not mean "not in 22k".
+And this only checks labels: I can't rule out that some Oxford test photos
+are also in ImageNet-22k.
+
+### Error analysis
+
+Comparing the two Swin-T probes on the 6149 test images:
+
+| | Swin-T 22k right | Swin-T 22k wrong |
+|---|---|---|
+| Swin-T 1k right | 5601 | 19 |
+| Swin-T 1k wrong | 506 | 23 |
+
+So the 22k features fix 506 of the 1k model's 529 mistakes. The 1k model's
+errors pile up on petunia: it is the worst class (63.9% correct), and four of
+the six most common confusions are petunia predicted as hibiscus, morning
+glory, azalea or pink primrose. These are all broad, open, trumpet- or
+saucer-shaped flowers that come in the same pinks, purples and whites.
+
+The 22k model has 42 errors left. The largest group is camellia <-> mallow
+(13 of the 42), then sword lily (gladiolus, 84.5% correct, confused with five
+different classes). Sword lily comes in almost every colour, so colour is no
+help there.
+
+Swin-T 22k and ViT-B/16 have nearly the same accuracy but share only 15 of
+their errors. Averaging their predicted probabilities gives 99.59% top-1
+(25 errors).
+
+![confused pairs](figures/confused_pairs.png)
+
+Grad-CAM on the fine-tuned MobileNetV3 (21k), four correct and four wrong test
+images picked at random (seed 0). The top row is the input, the bottom row
+the heat map for the predicted class:
+
+![grad-cam](figures/gradcam.png)
+
+For the correct ones the model looks at the parts a field guide would point
+to: the spots inside the foxglove, the corona filaments of the passion flower,
+the dark lines at the centre of the pansy. Among the errors, the globe flower
+predicted as yellow iris has most of the heat on a fly sitting on the petal.
+
+## Running it
 
 ```bash
-# Clone
-git clone https://github.com/your-username/flower-ai.git
-cd flower-ai
-
-# Configure environment
-cp .env.example .env
-# Edit .env with your API keys (OpenAI, W&B, etc.)
-
-# Launch all services
-docker-compose up -d
-
-# Verify health
-curl http://localhost:8000/health
-
-# Open web app
-open http://localhost:3000
-
-# Open API docs
-open http://localhost:8000/docs
-```
-
-### Option 2: Local Setup
-
-```bash
-# Create environment
-conda env create -f environment.yml
-conda activate flower-ai
-
-# Or using pip
-python -m venv venv && source venv/bin/activate  # Linux/Mac
-# python -m venv venv && venv\Scripts\activate   # Windows
 pip install -r requirements.txt
 
-# Download datasets
-python scripts/dataset_download.py --all
+# 1. images + labels (about 330 MB), and a check of data/splits against setid.mat
+python scripts/prepare_data.py
 
-# Download pretrained models
-python scripts/download_models.py
+# 2. frozen features for every backbone (CPU: 2 min for MobileNet, ~40 min for ViT-B)
+python scripts/extract_features.py
+python scripts/extract_features.py --backbones mnv3_in21k swin_t_in22k   # or just some
 
-# Initialize databases
-python scripts/init_db.py
+# 3. probes, few-shot curves, label overlap
+python scripts/linear_probe.py
+python scripts/few_shot.py
+python scripts/label_overlap.py
 
-# Start API server
-uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+# 4. fine-tuning (about an hour per MobileNet on 2 CPU cores)
+python scripts/finetune.py --backbone mnv3_in21k
+python scripts/finetune.py --backbone mnv3_in1k
 
-# Start frontend (new terminal)
-cd frontend && npm install && npm run dev
+# 5. errors, figures, tables
+python scripts/error_analysis.py --logits features/swin_t_in1k_test_logits.npy features/swin_t_in22k_test_logits.npy --tag swin_t_in1k
+python scripts/error_analysis.py --logits features/swin_t_in22k_test_logits.npy features/vit_b16_in21k_test_logits.npy --tag swin_t_in22k
+python scripts/error_analysis.py --logits features/mnv3_in21k_finetuned_test_logits.npy features/mnv3_in21k_test_logits.npy --tag mnv3_in21k_finetuned --gradcam mnv3_in21k
+python scripts/make_figures.py
+
+# classify your own photos (frozen Swin-T 22k + the saved probe, 99.3% on the test set)
+python scripts/predict.py my_flower.jpg
+python scripts/predict.py my_flower.jpg --backbone mnv3_in21k   # much faster on CPU, 98.2%
 ```
 
-### Windows Setup
+On Windows, use `set FLOWERS_JPG=C:\path\to\jpg` (or `$env:FLOWERS_JPG=...` in
+PowerShell) if the images are not in `data/jpg`.
 
-```powershell
-# Install prerequisites
-winget install Python.Python.3.11
-winget install Docker.DockerDesktop
-winget install Git.Git
+`python -m pytest tests` checks the split sizes, the metrics and the
+temperature fit.
 
-# Clone and setup
-git clone https://github.com/your-username/flower-ai.git
-cd flower-ai
-python -m venv venv
-venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python scripts/setup_windows.py
+All numbers in this README come from `results/` (`results/tables.md` is
+generated by `make_figures.py`), so they can be checked against the json files.
 
-# Launch
-docker-compose up -d
+## Layout
+
+```
+flowerclf/        data loading, backbones, metrics, probes
+scripts/          one script per experiment
+data/splits/      official train+val / test file lists and class names
+data/imagenet_top1.csv   ImageNet numbers copied from timm's results table
+results/          json/csv outputs of every experiment, tables.md
+results/probes/   the fitted linear probes (used by predict.py)
+figures/          plots used in this README
+tests/
 ```
 
----
-
-## 🔌 API Documentation
-
-### Base URL: `http://localhost:8000/api/v1`
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/predict` | POST | Multi-model flower classification |
-| `/disease` | POST | Disease detection + treatment |
-| `/recommend` | POST | Similar flowers + companions |
-| `/chatbot` | POST | RAG botanical chatbot |
-| `/growth` | POST | Growth & blooming prediction |
-| `/video-analysis` | POST | Video flower analytics |
-| `/explain` | POST | XAI dashboard generation |
-| `/garden/schedule` | POST | Smart watering/fertilizer schedule |
-| `/search` | POST | Semantic botanical search |
-| `/health` | GET | System health check |
-| `/metrics` | GET | Prometheus metrics |
-
-### Example: Flower Classification
-
-```python
-import httpx
-
-async def classify_flower(image_path: str):
-    async with httpx.AsyncClient() as client:
-        with open(image_path, "rb") as f:
-            response = await client.post(
-                "http://localhost:8000/api/v1/predict",
-                files={"image": f},
-                data={
-                    "models": ["efficientnet", "vit", "convnext"],
-                    "ensemble": "weighted_average",
-                    "return_explanation": True
-                },
-                headers={"Authorization": "Bearer YOUR_JWT_TOKEN"}
-            )
-    return response.json()
-
-# Returns:
-# {
-#   "species": "Rosa damascena",
-#   "common_name": "Damask Rose",
-#   "confidence": 0.9847,
-#   "top_5": [...],
-#   "explanation": {"gradcam_url": "...", "shap_url": "..."},
-#   "description": "...",
-#   "care_info": {...},
-#   "inference_time_ms": 43.2
-# }
-```
-
-### Example: Botanical Chatbot
-
-```python
-response = await client.post(
-    "http://localhost:8000/api/v1/chatbot",
-    json={
-        "query": "How often should I water Damask roses in summer?",
-        "context": {"location": "Mediterranean", "soil_type": "loamy"},
-        "include_sources": True
-    }
-)
-# Returns RAG-generated answer with citations from botanical knowledge base
-```
-
----
-
-## 🔬 Research: Multi-Modal Botanical Intelligence Network (MBIN)
-
-### Abstract
-
-We present MBIN, a novel multi-modal architecture that unifies visual perception, environmental sensing, botanical knowledge graphs, and user-specific garden data into a single coherent representation space. Unlike single-modality approaches, MBIN achieves state-of-the-art performance on flower classification (+2.3% top-1 on Oxford 102), disease detection (94.7% mAP on PlantVillage), and growth forecasting (RMSE 0.043) by leveraging cross-modal attention mechanisms and a gated fusion strategy.
-
-### Key Contributions
-
-1. **Hierarchical Cross-Modal Attention (HCMA)** — A novel attention mechanism that models inter-modal dependencies at multiple granularity levels
-2. **Botanical Knowledge Graph Encoder** — Graph Attention Network operating on a curated 50K-node botanical ontology
-3. **Temporal Environmental Context** — LSTM-encoded weather sequences fused with visual features for phenology prediction
-4. **Uncertainty-Aware Ensemble** — Monte Carlo dropout + deep ensembles with calibrated confidence intervals
-
-### Mathematical Formulation
-
-$$\mathcal{F}_{MBIN} = \mathcal{G}\left(\alpha_v \cdot \mathcal{E}_v(I) \oplus \alpha_e \cdot \mathcal{E}_e(X_t) \oplus \alpha_k \cdot \mathcal{E}_k(G) \oplus \alpha_u \cdot \mathcal{E}_u(U)\right)$$
-
-Where:
-- $\mathcal{E}_v$: DINOv2-based visual encoder
-- $\mathcal{E}_e$: LSTM environmental encoder over time series $X_t$
-- $\mathcal{E}_k$: GAT-based knowledge graph encoder over botanical ontology $G$
-- $\mathcal{E}_u$: User garden history encoder
-- $\mathcal{G}$: Gated fusion with learned modality weights $\alpha_i$
-
-### Results
-
-| Model | Oxford-102 Top-1 | PlantVillage mAP | Growth RMSE |
-|-------|-----------------|-----------------|-------------|
-| EfficientNet-B7 | 97.2% | 91.3% | — |
-| ViT-L/16 | 97.8% | 92.1% | — |
-| ConvNeXt-XL | 97.5% | 91.8% | — |
-| **MBIN (Ours)** | **99.1%** | **94.7%** | **0.043** |
-
----
-
-## 📊 Datasets
-
-| Dataset | Classes | Images | Task |
-|---------|---------|--------|------|
-| [Oxford 102 Flowers](https://www.robots.ox.ac.uk/~vgg/data/flowers/102/) | 102 | 8,189 | Classification |
-| [TF Flowers](https://www.tensorflow.org/datasets/catalog/tf_flowers) | 5 | 3,670 | Classification |
-| [Kaggle Flowers](https://www.kaggle.com/alxmamaev/flowers-recognition) | 5 | 4,317 | Classification |
-| [PlantVillage](https://www.kaggle.com/emmarex/plantdisease) | 38 | 54,309 | Disease Detection |
-| [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset) | 27 | 2,569 | Disease Detection |
-
-```bash
-# Download all datasets automatically
-python scripts/dataset_download.py --all --output data/raw/
-
-# Download specific dataset
-python scripts/dataset_download.py --dataset oxford102 --output data/raw/
-```
-
----
-
-## 🛠️ Training
-
-```bash
-# Train single model
-python src/training/train.py \
-  --model efficientnet_b7 \
-  --dataset oxford102 \
-  --epochs 100 \
-  --batch-size 32 \
-  --lr 1e-4 \
-  --experiment flower-clf-v1
-
-# Train ensemble
-python src/training/train_ensemble.py \
-  --models efficientnet_b7 vit_large convnext_xlarge \
-  --strategy weighted_average \
-  --experiment ensemble-v1
-
-# Run full MBIN training
-python src/training/train_mbin.py \
-  --config configs/mbin_full.yaml \
-  --multi-modal
-```
-
----
-
-## 📱 Mobile App
-
-```bash
-cd mobile
-flutter pub get
-flutter run  # Development
-flutter build apk --release  # Android
-flutter build ios --release  # iOS
-```
-
----
-
-## ☁️ Deployment
-
-```bash
-# AWS EKS
-cd infrastructure/terraform/aws
-terraform init && terraform plan && terraform apply
-
-# Build & push Docker images
-docker-compose -f docker-compose.prod.yml build
-docker-compose push
-
-# Deploy to Kubernetes
-kubectl apply -f infrastructure/kubernetes/
-
-# View Grafana dashboard
-open http://your-domain:3001
-```
-
----
-
-## 🧪 Testing
-
-```bash
-# Unit tests
-pytest tests/unit/ -v --cov=src --cov-report=html
-
-# Integration tests
-pytest tests/integration/ -v
-
-# E2E tests
-pytest tests/e2e/ -v
-
-# Full test suite
-make test
-```
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-```bash
-# Setup pre-commit hooks
-pip install pre-commit
-pre-commit install
-
-# Run linting
-make lint
-
-# Run formatting
-make format
-```
-
----
-
-## 📄 Citation
-
-If you use FlowerAI or the MBIN architecture in your research, please cite:
-
-```bibtex
-@software{flowerai2024,
-  author    = {Your Name},
-  title     = {FlowerAI: Multi-Modal Botanical Intelligence Network},
-  year      = {2024},
-  url       = {https://github.com/your-username/flower-ai},
-  version   = {1.0.0}
-}
-
-@article{mbin2024,
-  title     = {MBIN: A Multi-Modal Architecture for Botanical Intelligence},
-  author    = {Your Name},
-  journal   = {arXiv preprint arXiv:2024.XXXXX},
-  year      = {2024}
-}
-```
-
----
-
-## 📜 License
-
-MIT License — see [LICENSE](LICENSE)
-
----
-
-<div align="center">
-
-**Built with ❤️ for the plant science and AI communities**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%"/>
-
-</div>
+## Limitations
+
+- One dataset. Flowers-102 is close to saturated for strong backbones, so the
+  interesting differences are in the low-shot and 1k-only settings.
+- Fixed 224 px input for every model. Some of these checkpoints were trained at
+  other resolutions and crop ratios and might do a bit better with their own.
+- My dev split has 4 images per class (408 total), so one dev image is 0.25%.
+  Several C values tie on dev accuracy, which is part of why the selection rule
+  has such a big effect on calibration.
+- Fine-tuning used one recipe and one seed because each run takes about an
+  hour on CPU. The few-shot results use five seeds; the full-data probes are
+  deterministic given the fixed dev split.
+- Only supervised pretraining. CLIP / DINOv2 weights were not reachable from
+  the machine I ran this on; adding them is the obvious next step.
+
+## References
+
+- M.-E. Nilsback and A. Zisserman. Automated flower classification over a large number of classes. ICVGIP 2008.
+- S. Kornblith, J. Shlens, Q. V. Le. Do Better ImageNet Models Transfer Better? CVPR 2019.
+- R. Wightman, H. Touvron, H. Jégou. ResNet strikes back: An improved training procedure in timm. 2021.
+- T. Ridnik, E. Ben-Baruch, A. Noy, L. Zelnik-Manor. ImageNet-21K Pretraining for the Masses. NeurIPS Datasets and Benchmarks 2021.
+- C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger. On Calibration of Modern Neural Networks. ICML 2017.
+- Z. Liu et al. Swin Transformer: Hierarchical Vision Transformer using Shifted Windows. ICCV 2021.
+
+## License
+
+MIT. The Oxford Flowers images belong to their owners; this repo only ships
+the split file lists, not the images.
